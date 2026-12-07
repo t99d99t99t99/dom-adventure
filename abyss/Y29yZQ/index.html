@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0306">
+    <title>심연의 근원</title>
+    <link rel="stylesheet" href="/css/abyss.css">
+    <link rel="stylesheet" href="/css/core.css?v=lens-3">
+    <script type="module" src="/js/abyss-background.js"></script>
+    <script type="module" src="/js/core.js?v=lens-3"></script>
+</head>
+<body>
+    <pre class="abyss-background" data-abyss-background aria-hidden="true"></pre>
+    <main class="core-page" aria-label="심연의 근원">
+        <section class="core-scene" aria-label="세 상자와 보라색 안개에 둘러싸인 근원">
+            <svg class="wire-map" aria-hidden="true">
+                <defs>
+                    <filter id="boundary-flow-filter" x="-25%" y="-25%" width="150%" height="150%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise"></feTurbulence>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+                        <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+                    </filter>
+                    <mask id="wire-wall-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                        <rect class="wall-base" fill="white"></rect>
+                        <path class="wall-corridors" fill="none" stroke="black" stroke-linecap="square" stroke-linejoin="miter"></path>
+                        <g class="wall-clearings" fill="black"></g>
+                    </mask>
+                </defs>
+                <rect class="wire-wall" mask="url(#wire-wall-mask)"></rect>
+                <g class="boundary-aura" filter="url(#boundary-flow-filter)">
+                    <rect class="boundary-wave" x="0" y="0"></rect>
+                    <rect class="boundary-wave" x="0" y="0"></rect>
+                    <rect class="boundary-wave" x="0" y="0"></rect>
+                </g>
+                <path class="wire wire-muted"></path>
+                <path class="wire wire-live"></path>
+                <rect class="wire-field-border" x="0" y="0"></rect>
+            </svg>
+            <div class="wire-box" data-box="1" id="c2hpZWxk" aria-label="첫 번째 상자"></div>
+            <div class="wire-box" data-box="2" id="cHJvdGVjdG9y" aria-label="두 번째 상자"></div>
+            <div class="wire-box" data-box="3" id="Z3VhcmQ" aria-label="세 번째 상자"></div>
+            <div class="core-orbit" aria-hidden="true"></div>
+            <div class="core-orb" role="img" aria-label="보라색 안개에 둘러싸인 검은 구체"></div>
+        </section>
+    </main>
+</body>
+</html>

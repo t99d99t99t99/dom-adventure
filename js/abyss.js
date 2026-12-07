@@ -20,7 +20,7 @@ function checkEscape() {
     root.addEventListener("transitionend", (event) => {
         if (event.target !== root || event.propertyName !== "width") return;
         root.setAttribute("aria-label", "열린 심연의 근원, core");
-        root.dataset.hint = "심연의 근원을 찾았습니다. 주소창의 `/abyss/` 뒤에 `Y29yZQ.html`을 추가로 입력하여 계속하십시오.";
+        root.dataset.hint = "심연의 근원을 찾았습니다. 주소창의 `/abyss/` 뒤에 `Y29yZQ`을 추가로 입력하여 계속하십시오.";
         root.querySelector("#core-description").textContent = root.dataset.hint;
     });
     document.body.classList.add("abyss-resolved");
