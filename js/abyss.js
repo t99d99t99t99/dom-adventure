@@ -1,4 +1,7 @@
 import "./abyss-background.js";
+import { hasProgress, rememberPage, saveProgress } from "./db.js";
+
+rememberPage("abyss/");
 
 const grid = document.querySelector("#abyss-grid");
 const darkness = document.querySelector("#darkness");
@@ -9,24 +12,28 @@ let escapeFound = false;
 
 console.info("공격자 해체 시도 중 오류로 인해 심연에 갇혔습니다. element() 함수를 사용하여 탈출구를 조사하십시오");
 
-function checkEscape() {
+function checkEscape(restored = false) {
     if (escapeFound || !Object.values(resolved).every(Boolean)) return;
     escapeFound = true;
     const root = document.querySelector("#abyss-root");
     // 게임이 여는 근원의 새 이름을 먼저 등록하여 id 보호가 되돌리지 않게 합니다.
     protectedElements.get(root).id = "core";
     root.id = "core";
-    // 원이 완전히 열린 뒤에 조사하면 다음 장소의 단서를 찾을 수 있습니다.
-    root.addEventListener("transitionend", (event) => {
-        if (event.target !== root || event.propertyName !== "width") return;
+    function revealCoreHint() {
         root.setAttribute("aria-label", "열린 심연의 근원, core");
         root.dataset.hint = "심연의 근원을 찾았습니다. 주소창의 `/abyss/` 뒤에 `Y29yZQ`을 추가로 입력하여 계속하십시오.";
         root.querySelector("#core-description").textContent = root.dataset.hint;
+    }
+
+    // 저장 기록으로 열린 근원은 애니메이션을 기다리지 않고 조사할 수 있습니다.
+    if (restored) revealCoreHint();
+    else root.addEventListener("transitionend", (event) => {
+        if (event.target === root && event.propertyName === "width") revealCoreHint();
     });
     document.body.classList.add("abyss-resolved");
 }
 
-function resolveDarkness(light) {
+function resolveDarkness(light, restored = false) {
     if (resolved.darkness) return;
     light.id = "light-source";
     light.setAttribute("role", "img");
@@ -38,8 +45,39 @@ function resolveDarkness(light) {
     darkness.querySelector(".node-hint").textContent = message;
     resolved.darkness = true;
     document.body.classList.add("darkness-resolved");
-    console.info(message);
-    checkEscape();
+    if (!restored) {
+        saveProgress("abyssDarkness");
+        console.info(message);
+        checkEscape();
+    }
+}
+
+function resolveThreat(restored = false) {
+    if (resolved.threat) return;
+    threat.remove();
+    resolved.threat = true;
+    document.body.classList.add("threat-resolved");
+    if (!restored) {
+        saveProgress("abyssThreat");
+        console.info("위협이 제거되었습니다.");
+    }
+}
+
+function resolveFear(restored = false) {
+    if (resolved.fear) return;
+    protectedElements.get(fear).id = "confidence";
+    fear.id = "confidence";
+    fear.querySelector(".node-name").textContent = "confidence";
+    const message = "두려움이 자신감으로 바뀌었습니다.";
+    fear.dataset.hint = message;
+    fear.querySelector(".node-hint").textContent = message;
+    fear.classList.add("is-resolved");
+    resolved.fear = true;
+    document.body.classList.add("fear-resolved");
+    if (!restored) {
+        saveProgress("abyssFear");
+        console.info(message);
+    }
 }
 
 class LightSource extends HTMLElement {
@@ -95,15 +133,7 @@ const observer = new MutationObserver(changes => {
         const original = protectedElements.get(node);
         if (!original || node.getAttribute("id") === original.id) continue;
         if (node === fear && node.id === "confidence") {
-            original.id = "confidence";
-            fear.querySelector(".node-name").textContent = "confidence";
-            const message = "두려움이 자신감으로 바뀌었습니다.";
-            fear.dataset.hint = message;
-            fear.querySelector(".node-hint").textContent = message;
-            fear.classList.add("is-resolved");
-            resolved.fear = true;
-            document.body.classList.add("fear-resolved");
-            console.info(message);
+            resolveFear();
         } else {
             if (original.id === null) node.removeAttribute("id");
             else node.setAttribute("id", original.id);
@@ -116,13 +146,17 @@ const observer = new MutationObserver(changes => {
     if (removalBlocked) console.error("오류: 이 객체를 제거할 수 있는 권한이 없습니다.");
     if (idChangeBlocked) console.error("오류: 이 객체의 id를 변경할 수 없습니다.");
 
-    if (!resolved.threat && !threat.isConnected) {
-        resolved.threat = true;
-        document.body.classList.add("threat-resolved");
-        console.info("위협이 제거되었습니다.");
-    }
+    if (!threat.isConnected) resolveThreat();
     checkEscape();
     observePuzzle();
 });
 
+if (hasProgress("abyssDarkness")) {
+    const light = document.createElement("light-source");
+    resolveDarkness(light, true);
+    rememberElement(light);
+}
+if (hasProgress("abyssThreat")) resolveThreat(true);
+if (hasProgress("abyssFear")) resolveFear(true);
+checkEscape(true);
 observePuzzle();

@@ -15,21 +15,30 @@
 }
 .core-scene.is-ready { visibility: visible; }
 
-.wire-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.wire-wall { fill: #1b0b2e; fill-opacity: .48; pointer-events: none; }
-.wire-field-border {
-    fill: none;
-    stroke: #9066ad;
-    stroke-width: 1.5;
-    pointer-events: none;
+.wire-map { position: absolute; inset: 0; pointer-events: none; }
+.wire-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.core-north-trail {
+    position: absolute;
+    left: var(--core-center-x, 50%);
+    bottom: 100%;
+    translate: -50% 0;
+    width: 44px;
+    height: 100vh;
+    background: url("/assets/labyrinth-trail.svg") center bottom repeat-y;
 }
-.boundary-aura { pointer-events: none; }
+.wire-surround {
+    position: absolute;
+    /* 지도 바깥 벽을 고정된 크기로 그려 창을 바꿀 때마다 다시 늘리지 않습니다. */
+    inset: -6000px;
+    border: 6000px solid rgb(27 11 46 / .48);
+}
+.boundary-aura { position: absolute; inset: 0; }
 .boundary-wave {
-    fill: none;
-    stroke: #a65bf5;
-    stroke-width: 16;
-    transform-box: fill-box;
-    transform-origin: center;
+    position: absolute;
+    /* 이미지 안에 들어 있는 물결 가장자리 여백을 빼고 지도와 맞춥니다. */
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
     opacity: 0;
     animation: boundary-outflow 6s linear infinite;
 }
@@ -42,32 +51,51 @@
     60% { opacity: .15; }
     100% { transform: scale(1.18); opacity: 0; }
 }
-.wire { fill: none; stroke-linecap: butt; stroke-linejoin: miter; }
-.wire-muted { stroke: #aaa4b3; stroke-width: 1; opacity: .55; }
-.wire-live { stroke: #bd78ff; stroke-width: 2.4; filter: drop-shadow(0 0 2px #a33cff88); }
 
-.wire-box {
+.firewall {
     position: absolute;
     z-index: 1;
-    border: 2px solid #8b8594;
-    /* 상자 뒤의 빨간 배경 글자가 내용물처럼 비치지 않게 가립니다. */
-    background: linear-gradient(145deg, #1d1a22, #0a090d 75%);
+    border: 2px solid #682438;
+    /* 방화벽 뒤의 빨간 배경 글자가 내용물처럼 비치지 않게 가립니다. */
+    background: linear-gradient(145deg, #1c070d, #100308 75%);
     color: transparent;
     font-size: 0;
-    box-shadow: inset 0 0 16px #a4a0b013, 0 0 18px #9792a01a;
+    box-shadow: inset 0 0 16px #ab39531f, 0 0 18px #731c3429;
     display: grid;
     place-items: center;
     overflow: hidden;
 }
 
-.box-micro-lines {
+.firewall-micro-lines {
     width: 38px;
     height: 5px;
     background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 3px, #fff 3px 4px, transparent 4px 6px);
     mask-image: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 2px);
     opacity: .85;
 }
-.box-inscription { display: none; }
+.firewall-hint,
+.firewall-entry-label,
+.firewall-inscription { display: none; }
+
+.firewall.is-open {
+    --firewall-label-color: #c2dcff;
+    border-color: #5079af;
+    background: linear-gradient(145deg, #152b4a, #081426);
+    box-shadow: inset 0 0 16px #6099da24, 0 0 18px #3b75c23d;
+}
+.firewall.is-solved {
+    --firewall-label-color: #bce8cd;
+    border-color: #427b59;
+    background: linear-gradient(145deg, #153320, #091a11);
+    box-shadow: inset 0 0 16px #5aa67829, 0 0 18px #32724a3d;
+}
+.firewall[href] .firewall-micro-lines { display: none; }
+.firewall[href] .firewall-entry-label {
+    display: block;
+    color: var(--firewall-label-color);
+    font: bold 13px/1 "Courier New", monospace;
+}
+.firewall[href]:focus-visible { outline: 2px solid var(--firewall-label-color); }
 
 .core-lens {
     position: absolute;
@@ -76,19 +104,48 @@
     border-radius: 50%;
     overflow: hidden;
     isolation: isolate;
+    pointer-events: none;
     box-shadow: 0 0 0 2px #9fe1ffc4, 0 0 24px #2385ca66;
+}
+.pillar-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    /* 전선 지도의 사각형 밖으로 뻗은 기둥은 벽에서 잘립니다. */
+    overflow: clip;
+    pointer-events: none;
 }
 .thorn-pillar {
     position: absolute;
-    z-index: 4;
+}
+.pillar-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
     width: 150px;
+    /* 어느 방향으로 돌려도 몸통이 벽까지 닿도록 충분한 길이로 그립니다. */
+    height: 11880px;
+    background: url("/assets/core-pillar.svg") repeat-y;
+    pointer-events: auto;
+    translate: -50% -50%;
+    rotate: var(--pillar-angle);
     transform-origin: center;
 }
-.thorn-pillar svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.pillar-trunk { fill: #230b32; stroke: #79418e; stroke-width: 2; }
-.pillar-thorns { fill: #371044; stroke: #a15bbb; stroke-width: 1.4; }
-.pillar-vine { fill: none; stroke: #a35ac0; stroke-width: 3; opacity: .75; }
-.pillar-vine-dim { stroke: #59216f; stroke-width: 6; opacity: .8; }
+.pillar-id-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    translate: -50% -50%;
+    /* 기둥의 세로축을 따라 이동한 뒤 글자의 기준선을 그 축에 맞춥니다. */
+    transform: rotate(var(--pillar-angle)) translateY(var(--marker-offset)) rotate(90deg);
+    color: #fff;
+    font: 700 14px/1.2 "Courier New", monospace;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #000;
+    pointer-events: none;
+}
 .core-lens::after {
     content: "";
     position: absolute;
@@ -101,7 +158,7 @@
 }
 .lens-id-label {
     position: absolute;
-    z-index: 6;
+    z-index: 5;
     translate: -50% -100%;
     padding: 4px 8px;
     border: 1px solid #83c9efaa;
@@ -114,11 +171,11 @@
 .lens-world { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; pointer-events: none; }
 .lens-scene.core-scene { left: 0; top: 0; transform: none !important; }
 .lens-background.abyss-background { position: absolute; inset: auto; z-index: -1; background: #0c0306; }
-.lens-scene .is-revealed .box-micro-lines { display: none; }
-.core-lens .lens-scene .wire-box.is-revealed .box-inscription {
+.lens-scene .is-revealed .firewall-micro-lines { display: none; }
+.core-lens .lens-scene .firewall.is-revealed .firewall-inscription {
     display: block;
     color: #fff;
-    font: 8px/1 "Courier New", monospace;
+    font: 6.5px/1 "Courier New", monospace;
     white-space: nowrap;
     letter-spacing: .4px;
     filter: none;
@@ -149,6 +206,10 @@
 }
 
 @keyframes mist-spin { to { rotate: 360deg; } }
+.is-resizing-core .boundary-wave,
+.is-resizing-core .core-orbit {
+    animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
     .core-orbit { animation: none; }
     .boundary-wave { animation: none; }

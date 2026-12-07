@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="360" viewBox="0 0 150 360">
+    <style>
+        .pillar-trunk { fill: #230b32; }
+        .pillar-edge { fill: none; stroke: #79418e; stroke-width: 2; }
+        .pillar-thorns { fill: #371044; stroke: #a15bbb; stroke-width: 1.4; }
+        .pillar-vine { fill: none; stroke: #a35ac0; stroke-width: 3; opacity: .75; }
+        .pillar-vine-dim { stroke: #59216f; stroke-width: 6; opacity: .8; }
+    </style>
+    <!-- 줄기 양쪽 윤곽은 다음 이미지와 같은 좌표에서 이어집니다. -->
+    <path class="pillar-thorns" d="M44 32 L13 19 L42 66 Z M108 48 L138 25 L109 81 Z
+        M41 120 L7 104 L40 151 Z M110 133 L143 110 L110 167 Z
+        M39 204 L17 182 L40 240 Z M113 228 L137 204 L109 259 Z
+        M43 295 L9 275 L41 331 Z M110 311 L145 292 L112 344 Z"></path>
+    <path class="pillar-trunk" d="M40 0 H110 L116 60 L107 120 L117 180 L109 240 L114 300 L110 360
+        H40 L32 300 L39 240 L30 180 L41 120 L34 60 Z"></path>
+    <path class="pillar-edge" d="M40 0 L34 60 L41 120 L30 180 L39 240 L32 300 L40 360
+        M110 0 L116 60 L107 120 L117 180 L109 240 L114 300 L110 360"></path>
+    <path class="pillar-vine" d="M74 0 C100 45 111 77 69 120 S35 198 77 240 S51 320 74 360"></path>
+    <path class="pillar-vine pillar-vine-dim" d="M86 0 C61 45 35 85 74 135 S114 205 70 265 S102 335 86 360"></path>
+</svg>

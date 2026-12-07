@@ -6,6 +6,11 @@
     <meta name="theme-color" content="#090d12">
     <title>Snake · Arcade</title>
     <link rel="stylesheet" href="css/style.css">
+    <script type="module">
+        import { resumeLastPage } from "./js/db.js";
+
+        if (!new URLSearchParams(location.search).has("title")) resumeLastPage();
+    </script>
     <script type="module" src="js/shared/element.js"></script>
 </head>
 <body>

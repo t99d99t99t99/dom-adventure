@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="128" viewBox="0 0 44 128">
+    <!-- 위아래 끝의 위치와 접선이 같아서 이어 붙여도 선이 끊기지 않습니다. -->
+    <defs>
+        <path id="trail" d="M22 0 C42 22 42 42 22 64 S2 106 22 128"/>
+    </defs>
+    <g fill="none">
+        <use href="#trail" stroke="#742c9e" stroke-width="9" opacity=".22"/>
+        <use href="#trail" stroke="#9e4dca" stroke-width="5" opacity=".45"/>
+        <use href="#trail" stroke="#c678ef" stroke-width="2"/>
+    </g>
+</svg>

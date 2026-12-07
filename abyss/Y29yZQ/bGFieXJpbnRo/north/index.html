@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0306">
+    <title>Labyrinth · 심연</title>
+    <link rel="stylesheet" href="/css/abyss.css">
+    <link rel="stylesheet" href="/css/firewall-puzzle.css?v=north-camera-overhang">
+    <script type="module" src="/js/abyss-background.js?v=long-north-camera"></script>
+    <script type="module" src="/js/core/labyrinth.js?v=north-camera-preview"></script>
+</head>
+<body class="labyrinth-page">
+    <div class="labyrinth-background" aria-hidden="true">
+        <pre class="abyss-background" data-abyss-background data-camera-background></pre>
+    </div>
+    <div class="labyrinth-previous" aria-hidden="true">
+        <div class="firewall-puzzle labyrinth-previous-room">
+            <h1>Labyrinth</h1>
+            <p>북쪽으로 나아가야 합니다. 주소의 마지막 슬래시 뒤에 <code>north/</code>를 덧붙이세요.</p>
+        </div>
+    </div>
+    <main class="firewall-puzzle" data-labyrinth-stop="exit" hidden>
+        <h1>출구</h1>
+        <p>경로를 찾았습니다. 근원으로 돌아가면 두 번째 방화벽의 입장 링크가 열려 있습니다.</p>
+        <a href="/abyss/Y29yZQ/">심연의 근원으로 돌아가기</a>
+    </main>
+</body>
+</html>

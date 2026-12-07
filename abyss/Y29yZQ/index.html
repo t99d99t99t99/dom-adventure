@@ -6,42 +6,100 @@
     <meta name="theme-color" content="#0c0306">
     <title>심연의 근원</title>
     <link rel="stylesheet" href="/css/abyss.css">
-    <link rel="stylesheet" href="/css/core.css?v=lens-3">
-    <script type="module" src="/js/abyss-background.js"></script>
-    <script type="module" src="/js/core.js?v=lens-3"></script>
+    <link rel="stylesheet" href="/css/core.css?v=north-trail">
+    <script type="module" src="/js/abyss-background.js?v=resize-settle"></script>
+    <script type="module" src="/js/core/index.js?v=north-trail"></script>
 </head>
 <body>
-    <pre class="abyss-background" data-abyss-background aria-hidden="true"></pre>
+    <pre class="abyss-background" data-abyss-background data-defer-resize aria-hidden="true"></pre>
     <main class="core-page" aria-label="심연의 근원">
-        <section class="core-scene" aria-label="세 상자와 보라색 안개에 둘러싸인 근원">
-            <svg class="wire-map" aria-hidden="true">
-                <defs>
-                    <filter id="boundary-flow-filter" x="-25%" y="-25%" width="150%" height="150%">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise"></feTurbulence>
-                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-                        <feGaussianBlur stdDeviation="5"></feGaussianBlur>
-                    </filter>
-                    <mask id="wire-wall-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
-                        <rect class="wall-base" fill="white"></rect>
-                        <path class="wall-corridors" fill="none" stroke="black" stroke-linecap="square" stroke-linejoin="miter"></path>
-                        <g class="wall-clearings" fill="black"></g>
-                    </mask>
-                </defs>
-                <rect class="wire-wall" mask="url(#wire-wall-mask)"></rect>
-                <g class="boundary-aura" filter="url(#boundary-flow-filter)">
-                    <rect class="boundary-wave" x="0" y="0"></rect>
-                    <rect class="boundary-wave" x="0" y="0"></rect>
-                    <rect class="boundary-wave" x="0" y="0"></rect>
-                </g>
-                <path class="wire wire-muted"></path>
-                <path class="wire wire-live"></path>
-                <rect class="wire-field-border" x="0" y="0"></rect>
-            </svg>
-            <div class="wire-box" data-box="1" id="c2hpZWxk" aria-label="첫 번째 상자"></div>
-            <div class="wire-box" data-box="2" id="cHJvdGVjdG9y" aria-label="두 번째 상자"></div>
-            <div class="wire-box" data-box="3" id="Z3VhcmQ" aria-label="세 번째 상자"></div>
+        <section class="core-scene" aria-label="세 방화벽과 보라색 안개에 둘러싸인 근원">
+            <div class="wire-map" aria-hidden="true">
+                <div class="wire-surround"></div>
+                <img class="wire-image" src="/assets/core-wall.svg" alt="">
+                <div class="boundary-aura">
+                    <img class="boundary-wave" src="/assets/core-boundary.svg" alt="">
+                    <img class="boundary-wave" src="/assets/core-boundary.svg" alt="">
+                    <img class="boundary-wave" src="/assets/core-boundary.svg" alt="">
+                </div>
+                <img class="wire-image" src="/assets/core-wires.svg" alt="">
+                <div class="core-north-trail"></div>
+            </div>
+            <!-- 렌즈의 빛이 닿으면 data-hint 속성과 문단의 기본 문구가 실제 힌트로 바뀝니다. -->
+            <a class="firewall" data-firewall="1" id="YXBlcnR1cmU" aria-label="첫 번째 방화벽"
+                 data-hint="해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.">
+                <span class="firewall-micro-lines" aria-hidden="true"></span>
+                <span class="firewall-entry-label">YXBlcnR1cmU</span>
+                <p class="firewall-hint">해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.</p>
+            </a>
+            <a class="firewall" data-firewall="2" id="bGFieXJpbnRo" aria-label="두 번째 방화벽"
+                 data-hint="해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.">
+                <span class="firewall-micro-lines" aria-hidden="true"></span>
+                <span class="firewall-entry-label">bGFieXJpbnRo</span>
+                <p class="firewall-hint">해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.</p>
+            </a>
+            <a class="firewall" data-firewall="3" id="cGFsaW1wc2VzdA" aria-label="세 번째 방화벽"
+                 data-hint="해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.">
+                <span class="firewall-micro-lines" aria-hidden="true"></span>
+                <span class="firewall-entry-label">cGFsaW1wc2VzdA</span>
+                <p class="firewall-hint">해당 firewall 요소의 글자가 너무 작아서 확인할 수 없습니다.</p>
+            </a>
             <div class="core-orbit" aria-hidden="true"></div>
             <div class="core-orb" role="img" aria-label="보라색 안개에 둘러싸인 검은 구체"></div>
+            <div class="pillar-layer">
+                <!-- 지도 왼쪽 위가 좌표의 원점입니다. 이름표는 기둥 중심에서 몸통을 따라 이동합니다. -->
+                <!-- 각 기둥의 좌표는 가리는 방화벽의 글자가 놓이는 중앙과 같습니다. -->
+                <div id="pillar_1" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 1"
+                     style="left: 339.2px; top: 633.6px; --pillar-angle: -96deg; --marker-offset: -195px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_1</span>
+                </div>
+                <div id="pillar_2" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 2"
+                     style="left: 928px; top: 441.6px; --pillar-angle: -122deg; --marker-offset: 230px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_2</span>
+                </div>
+                <div id="pillar_3" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 3"
+                     style="left: 928px; top: 825.6px; --pillar-angle: -57deg; --marker-offset: -880px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_3</span>
+                </div>
+                <div id="pillar_4" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 4"
+                     style="left: 339.2px; top: 633.6px; --pillar-angle: -177deg; --marker-offset: 325px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_4</span>
+                </div>
+                <div id="pillar_5" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 5"
+                     style="left: 339.2px; top: 633.6px; --pillar-angle: -140deg; --marker-offset: 285px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_5</span>
+                </div>
+                <div id="pillar_6" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 6"
+                     style="left: 928px; top: 441.6px; --pillar-angle: -44deg; --marker-offset: 325px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_6</span>
+                </div>
+                <div id="pillar_7" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 7"
+                     style="left: 928px; top: 441.6px; --pillar-angle: -156deg; --marker-offset: -540px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_7</span>
+                </div>
+                <div id="pillar_8" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 8"
+                     style="left: 928px; top: 825.6px; --pillar-angle: -23deg; --marker-offset: -455px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_8</span>
+                </div>
+                <div id="pillar_9" class="thorn-pillar" role="img" aria-label="보라색 가시기둥 9"
+                     style="left: 928px; top: 825.6px; --pillar-angle: -85deg; --marker-offset: -305px;">
+                    <div class="pillar-body" aria-hidden="true"></div>
+                    <span class="pillar-id-marker">pillar_9</span>
+                </div>
+            </div>
+            <!-- 렌즈 ID의 두 숫자는 구체 중심에서 가로와 세로로 이동할 셀 수입니다. -->
+            <div id="l_0_0" class="core-lens" role="img" aria-label="내용물을 확대하는 푸른 렌즈">
+                <div class="lens-world" aria-hidden="true"></div>
+            </div>
+            <span class="lens-id-label">l_0_0</span>
         </section>
     </main>
 </body>

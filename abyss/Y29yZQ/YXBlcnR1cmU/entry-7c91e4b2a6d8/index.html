@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0306">
+    <title>Aperture · 심연</title>
+    <link rel="stylesheet" href="/css/abyss.css">
+    <script type="module">
+        import { enterFirewallGame } from "/js/core/firewall-progress.js";
+
+        if (enterFirewallGame(1)) document.querySelector("main").hidden = false;
+    </script>
+</head>
+<body>
+    <main hidden>
+        <h1>Aperture</h1>
+        <a href="/abyss/Y29yZQ/">심연의 근원으로 돌아가기</a>
+    </main>
+</body>
+</html>

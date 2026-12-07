@@ -1,10 +1,12 @@
 import "./shared/element.js";
+import { hasProgress, saveProgress } from "./db.js";
 import { randomErrorCharacter, randomErrorText } from "./shared/random-text.js";
 import {
     pulseBarrierNearNode,
     shatterBarrier,
     dropPageElements,
-    revealAttacker
+    revealAttacker,
+    revealAbyssLink
 } from "./report-effects.js";
 
 const reportMessages = document.querySelector("#report-messages");
@@ -53,17 +55,21 @@ function watchForBarrierRemoval() {
     observer.observe(document.body, { childList: true, subtree: true });
 }
 
-watchForBarrierRemoval();
-
-async function crackAttacker(attacker) {
+async function crackAttacker(attacker, restored = false) {
     if (attackerIsCracked) return;
+    if (!restored) saveProgress("attackerCracked");
     attackerIsCracked = true;
     domGraphObserver?.disconnect();
     document.body.classList.add("attacker-cracked");
     const startFillingScreen = revealAttacker(attacker);
     document.querySelector("#barrier")?.remove();
-    await dropPageElements();
-    startFillingScreen();
+    if (restored) {
+        document.querySelector(".report-shell").hidden = true;
+        revealAbyssLink();
+    } else {
+        await dropPageElements();
+    }
+    startFillingScreen(restored);
 }
 
 const pseudoDiagnoses = [
@@ -338,4 +344,9 @@ async function showDiagnosis() {
     reportMessages.append(repairButton);
 }
 
-showDiagnosis();
+if (hasProgress("attackerCracked")) {
+    crackAttacker(document.querySelector("#snake-attacker"), true);
+} else {
+    watchForBarrierRemoval();
+    showDiagnosis();
+}

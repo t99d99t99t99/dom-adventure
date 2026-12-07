@@ -3,6 +3,12 @@ import { randomErrorCharacter, randomErrorText } from "./shared/random-text.js";
 let barrierPulseFrame = 0;
 let barrierIsBreaking = false;
 
+export function revealAbyssLink() {
+    const link = document.querySelector("#abyss-link");
+    link.removeAttribute("aria-hidden");
+    link.removeAttribute("tabindex");
+}
+
 export function pulseBarrierNearNode(node) {
     const barrier = document.querySelector("#barrier");
     if (!barrier || barrierIsBreaking) return;
@@ -110,9 +116,7 @@ export function shatterBarrier(barrier) {
         context.clearRect(0, 0, width, height);
         if (elapsed > 2000) {
             barrier.remove();
-            const link = document.querySelector("#abyss-link");
-            link.removeAttribute("aria-hidden");
-            link.removeAttribute("tabindex");
+            revealAbyssLink();
             return;
         }
 
@@ -182,6 +186,7 @@ export function revealAttacker(attacker) {
     const text = document.createTextNode("");
     attacker.replaceChildren(text);
     const characters = [...randomErrorText(60)];
+    const fillDuration = 8000;
     let fillStartedAt = null;
     let lastUpdateAt = 0;
 
@@ -202,7 +207,7 @@ export function revealAttacker(attacker) {
         if (now - lastUpdateAt >= 25) {
             lastUpdateAt = now;
             if (fillStartedAt !== null) {
-                const progress = Math.min((now - fillStartedAt) / 8000, 1);
+                const progress = Math.min((now - fillStartedAt) / fillDuration, 1);
                 const length = Math.round(60 + (capacity - 60) * progress);
                 while (characters.length < length) characters.push(randomErrorCharacter());
                 if (progress === 1) attacker.dataset.filled = "true";
@@ -221,7 +226,7 @@ export function revealAttacker(attacker) {
 
     text.data = characters.join("");
     window.requestAnimationFrame(animate);
-    return function startFillingScreen() {
-        fillStartedAt = performance.now();
+    return function startFillingScreen(restored = false) {
+        fillStartedAt = performance.now() - (restored ? fillDuration : 0);
     };
 }

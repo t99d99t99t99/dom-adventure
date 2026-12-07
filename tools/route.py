@@ -389,13 +389,16 @@ for attempt in range(100):
 else:
     raise RuntimeError("세 경로와 나머지 선을 모두 연결할 수 있는 배치를 찾지 못했습니다.")
 
-# 기본 실행은 문자 그리드를 출력하고, --export는 웹페이지용 고정 데이터를 갱신합니다.
+# 기본 실행은 문자 그리드를 출력하고, --export는 웹페이지용 좌표와 이미지를 갱신합니다.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="심연의 전선 경로 생성")
-    parser.add_argument("--export", action="store_true", help="웹페이지용 경로 데이터 저장")
+    parser.add_argument("--export", action="store_true", help="웹페이지용 경로 데이터와 이미지 저장")
     arguments = parser.parse_args()
     if arguments.export:
-        destination = Path(__file__).parent / "js" / "core-routes.json"
+        from core_images import write_core_images
+
+        assets = Path(__file__).resolve().parents[1] / "assets"
+        destination = assets / "core-routes.json"
         data = {
             "cellSize": cell_size_in_pixel,
             "grid": ["".join(row) for row in grid],
@@ -405,6 +408,7 @@ if __name__ == "__main__":
             "boxes": boxes,
         }
         destination.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_core_images(data, assets)
         print(f"경로 데이터 저장: {destination}")
     else:
         for row in grid:

@@ -1,11 +1,14 @@
 import "./abyss-background.js";
+import { rememberPage } from "./db.js";
 
 const errorWords = document.querySelector("#error-words");
 const backButton = document.querySelector("#back-button");
+rememberPage(backButton.dataset.page);
 const backLabel = document.querySelector("#back-label");
+const originalLabel = backLabel.textContent;
 const text = document.createTextNode("");
 errorWords.append(text);
-const words = ["null", "NaN", "undefined"];
+const words = errorWords.dataset.errorWords.split(" ");
 const combiningMarks = ["\u0300", "\u0301", "\u0302", "\u0308", "\u0310", "\u0334", "\u0336", "\u0323", "\u0325"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let lines = [];
@@ -55,15 +58,18 @@ function animate(now) {
     }
     if (!reducedMotion.matches && now - lastLabelUpdateAt >= 450) {
         lastLabelUpdateAt = now;
-        backLabel.textContent = glitchText("이전 페이지로", 2);
+        backLabel.textContent = glitchText(originalLabel, 2);
     }
     window.requestAnimationFrame(animate);
 }
 
-backButton.addEventListener("click", () => {
-    if (window.history.length > 1) window.history.back();
-    else window.location.assign("/");
-});
+// 이전 페이지가 없으면 오류 화면에 지정된 주소로 이동합니다.
+if (backButton instanceof HTMLButtonElement) {
+    backButton.addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else window.location.assign(backButton.dataset.backFallback ?? "/");
+    });
+}
 
 fillScreen();
 window.addEventListener("resize", fillScreen);

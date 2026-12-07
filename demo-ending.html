@@ -7,12 +7,17 @@
     <title>DOM Adventure — To be continued</title>
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/shared/element.js"></script>
+    <script type="module">
+        import { rememberPage } from "./js/db.js";
+
+        rememberPage("demo-ending.html");
+    </script>
 </head>
 <body>
     <main class="ending-card">
         <h1>DOM Adventure</h1>
         <p>To be continued<span class="ending-dots" aria-hidden="true">...</span></p>
-        <a class="ending-restart" href="./">다시 시작하기</a>
+        <a class="ending-restart" href="./?title">타이틀로 돌아가기</a>
     </main>
 </body>
 </html>

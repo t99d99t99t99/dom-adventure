@@ -1,3 +1,7 @@
+import { hasProgress, rememberPage, saveProgress } from "./db.js";
+
+rememberPage("snake.html");
+
 const canvas = document.querySelector("#game-board");
 const context = canvas.getContext("2d");
 const scoreLabel = document.querySelector("#score");
@@ -133,16 +137,16 @@ function step() {
     draw();
 }
 
-function startTimedError() {
+function startTimedError(restored = false) {
     if (glitchStarted) return;
+    if (!restored) saveProgress("snakeError");
     glitchStarted = true;
     gameRunning = false;
     help.textContent = "";
     boardFrame.classList.add("is-distorted");
 
-    window.setTimeout(() => {
-        errorMessage.hidden = false;
-    }, 3000);
+    if (restored) errorMessage.hidden = false;
+    else window.setTimeout(() => { errorMessage.hidden = false; }, 3000);
 }
 
 function frame(now) {
@@ -198,6 +202,7 @@ function startWhiteNoise() {
 function reportCorruption() {
     window.location.href = new URL("./report.html", window.location.href).href;
 }
+window.reportCorruption = reportCorruption;
 
 function printGlitchToConsole(showPrompt = false) {
     if (showPrompt || Math.random() < 0.3) {
@@ -248,8 +253,12 @@ function animatePixelNoise(now) {
     window.requestAnimationFrame(animatePixelNoise);
 }
 
-function enterGlitchMode() {
-    if (document.body.classList.contains("glitch-screen")) return;
+function enterGlitchMode(restored = false) {
+    if (document.body.classList.contains("glitch-screen")) {
+        if (noiseAudio?.state === "suspended") noiseAudio.resume();
+        return;
+    }
+    if (!restored) saveProgress("snakeGlitch");
     gameRunning = false;
     document.body.classList.add("glitch-screen");
     noiseCanvas = document.createElement("canvas");
@@ -292,7 +301,7 @@ document.addEventListener("keydown", (event) => {
         return;
     }
 
-    if (event.code === "KeyR" && !gameRunning && !glitchStarted) {
+    if (event.code === "KeyR" && !gameRunning && !glitchStarted && !noiseCanvas) {
         resetGame();
         return;
     }
@@ -305,4 +314,6 @@ document.addEventListener("keydown", (event) => {
 
 printGlitchToConsole(true);
 resetGame();
+if (hasProgress("snakeError")) startTimedError(true);
+if (hasProgress("snakeGlitch")) enterGlitchMode(true);
 window.requestAnimationFrame(frame);

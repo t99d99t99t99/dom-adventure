@@ -68,6 +68,7 @@ body {
     background: #21070ff5;
     color: #ffc5d0;
     font: bold 18px/1.5 "Courier New", monospace;
+    text-decoration: none;
     box-shadow: 4px 4px 0 #701b30, 0 0 50px 20px #0c0306;
     text-shadow: 2px 0 #f03c6b, -2px 1px #6b264b;
     cursor: pointer;
