@@ -4,18 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0c0306">
-    <title>Aperture · 심연</title>
+    <title>Aperture · 조리개</title>
     <link rel="stylesheet" href="/css/abyss.css">
+    <link rel="stylesheet" href="./aperture.css">
+    <link rel="stylesheet" href="/js/shared/aperture-goal.css">
     <script type="module">
-        import { enterFirewallGame } from "/js/core/firewall-progress.js";
+        import { rememberFirewallGame } from "/js/core/firewall-progress.js?v=direct-entry";
+        import { getFirewallState } from "/js/db.js";
 
-        if (enterFirewallGame(1)) document.querySelector("main").hidden = false;
+        if (getFirewallState(1) === "solved") {
+            window.location.replace("/abyss/Y29yZQ/index.html");
+        } else {
+            rememberFirewallGame(1);
+            await import("./aperture.js");
+        }
     </script>
+    <link rel="stylesheet" href="/css/page-controls.css">
 </head>
 <body>
-    <main hidden>
-        <h1>Aperture</h1>
-        <a href="/abyss/Y29yZQ/">심연의 근원으로 돌아가기</a>
+    <pre class="abyss-background" data-abyss-background aria-hidden="true"></pre>
+    <main>
+        <div id="aperture-world"></div>
+        <canvas id="aperture-snake" aria-hidden="true"></canvas>
+        <p id="aperture-help">방향키 또는 WASD로 이동</p>
     </main>
+    <script type="module" src="/js/shared/page-controls.js"></script>
 </body>
 </html>

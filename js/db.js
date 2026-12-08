@@ -24,6 +24,14 @@ const progressRecords = {
         key: "161764a29df8c54d36a9bcc5171f861497f141a3ec0d5938",
         value: "7eb44c6b11646ce851fdf11354c3d9056e1a77740fe20fcc",
     },
+    apertureMesh: {
+        key: "4657a0c25d82ceda306164a58714f297308efa80b5e3a3",
+        value: "a5cff2a0c766b94ea41bc2627b2addabfbd85547dc67c0",
+    },
+    apertureBulkhead: {
+        key: "52662bd692d382ca7947820dc678c697a58fb3505d3b7",
+        value: "f8c9463b915458c876a6e2f2d68e4057f922afceacc7a",
+    },
     labyrinthEntrance: {
         key: "9faaac35f1fe4c1ccad551a7c0f77f440ec8e828544d",
         value: "8ea514fc07b6699996f42f88576da5ed6f42040a03f9",
@@ -80,6 +88,7 @@ const legacyPagePaths = new Map([
 const lastPageKey = "4a314274f5d8d791d69de83193cd66f076aa7fa7c7986eb6";
 const removedPillarsKey = "4be1e9225bf1c65df1cd00da127a463fafe0a4bb05f276c7";
 const lensIdKey = "4f1492deada6f5df3ca4f3a6e6d26195189f20632017c39d";
+const apertureProgressKey = "5ddc6de4d9bf1475ccd8c7d6e514767cbb59a71016ea96";
 const gameRoot = new URL("../", import.meta.url);
 const firewallStates = ["locked", "open", "solved"];
 
@@ -155,6 +164,25 @@ export function saveLensId(id) {
     writeData(lensIdKey, id);
 }
 
+export function loadApertureProgress() {
+    const saved = readData(apertureProgressKey);
+    const indices = (values, max) => Array.isArray(values)
+        ? [...new Set(values.filter(value => Number.isInteger(value) && value >= 1 && value <= max))]
+        : [];
+    const stones = indices(saved?.removedStones, 9);
+    const roomStones = stones.filter(number => number >= 2 && number <= 6).slice(-2);
+    const beltX = saved?.beltX;
+    return {
+        beltX: Number.isInteger(beltX) && beltX >= 3 && beltX <= 47 ? beltX : 25,
+        removedStones: stones.filter(number => number < 2 || number > 6 || roomStones.includes(number)),
+        keys: indices(saved?.keys, 6)
+    };
+}
+
+export function saveApertureProgress(progress) {
+    writeData(apertureProgressKey, progress);
+}
+
 export function rememberPage(path) {
     if (!Object.hasOwn(pageValues, path)) throw new RangeError("이어 하기 목록에 등록되지 않은 페이지입니다.");
     const value = pageValues[path];
@@ -170,4 +198,11 @@ export function resumeLastPage() {
     const value = localStorage.getItem(lastPageKey);
     const page = Object.keys(pageValues).find(path => pageValues[path] === value) ?? legacyPagePaths.get(value);
     if (page) window.location.replace(new URL(page, gameRoot));
+}
+
+// 설정 화면에서 저장된 진행 기록을 모두 지웁니다.
+export function resetProgress() {
+    for (const record of Object.values(progressRecords)) localStorage.removeItem(record.key);
+    for (const record of Object.values(firewallRecords)) localStorage.removeItem(record.key);
+    for (const key of [lastPageKey, removedPillarsKey, lensIdKey, apertureProgressKey]) localStorage.removeItem(key);
 }

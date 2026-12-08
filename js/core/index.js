@@ -1,4 +1,4 @@
-import { installCoreLens } from "./lens.js?v=preview-overhang";
+import { installCoreLens } from "./lens.js?v=firewall-entry-label";
 import { watchCorePillars } from "./pillars.js?v=preview";
 import { installApertureEntry } from "./aperture.js";
 import { watchFirewallProgress } from "./firewall-progress.js?v=preview";

@@ -84,9 +84,17 @@ export function installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, 
                 if (!inscription) {
                     inscription = document.createElement("span");
                     inscription.className = "firewall-inscription";
+
+                    const id = document.createElement("span");
+                    id.className = "firewall-inscription-id";
+                    const instruction = document.createElement("small");
+                    instruction.className = "firewall-entry-instruction";
+                    instruction.textContent = "클릭하여 입장";
+                    inscription.append(id, instruction);
+
                     copy.append(inscription);
                 }
-                inscription.textContent = firewall.id;
+                inscription.querySelector(".firewall-inscription-id").textContent = firewall.id;
             } else {
                 // 렌즈가 벗어나면 텍스트 노드 자체를 제거합니다.
                 inscription?.remove();

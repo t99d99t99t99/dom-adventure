@@ -17,13 +17,8 @@ export function markFirewallSolved(number) {
     setFirewallProgress(number, "solved");
 }
 
-export function enterFirewallGame(number) {
-    if (getFirewallState(number) === "locked") {
-        window.location.replace("/423.html");
-        return false;
-    }
+export function rememberFirewallGame(number) {
     rememberPage(gamePaths[number]);
-    return true;
 }
 
 export function watchFirewallProgress(scene, { observe = true } = {}) {

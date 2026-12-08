@@ -1,0 +1,24 @@
+.aperture-goal {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border: 1px solid #b775ee;
+    border-radius: 50%;
+    background: radial-gradient(circle, #995ae668, #35174888 50%, #9673ad24 70%, transparent 71%);
+    box-shadow: 0 0 24px #bc64e762, inset 0 0 18px #bc64e756;
+}
+.aperture-goal::before {
+    content: "";
+    width: 38%;
+    height: 38%;
+    border: 2px solid #f0caff;
+    rotate: 45deg;
+}
+.aperture-goal.is-absorbing {
+    border-color: #91eced;
+    color: #91eced;
+    background: radial-gradient(circle, #4dcdd878, #0d56607d 50%, #37969c32 70%, transparent 71%);
+    box-shadow: 0 0 26px #59e2e786, inset 0 0 18px #59e2e771;
+}
+.aperture-goal.is-absorbing::before { border-color: currentColor; }
+

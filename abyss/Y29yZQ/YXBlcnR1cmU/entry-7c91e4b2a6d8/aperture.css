@@ -1,0 +1,139 @@
+body { overflow: hidden; }
+/* 요소 검사로 스크롤 위치가 바뀌면 맵과 고정된 뱀 캔버스가 어긋납니다. */
+main { position: fixed; inset: 0; overflow: clip; }
+#aperture-world { position: absolute; top: 0; left: 0; }
+
+.aperture-map-border {
+    position: absolute;
+    z-index: -1;
+    outline: 2px solid #a65bf5;
+    box-shadow: 0 0 0 2000px rgb(27 11 46 / .48);
+    pointer-events: none;
+}
+
+.aperture-belt-group, .aperture-belt, .aperture-shutter, .aperture-key, .aperture-solid {
+    position: absolute;
+}
+
+/* 격자는 각 장애물 자체의 배경 첫 층입니다. 장애물 위치와 같이 이동합니다. */
+.aperture-solid {
+    --grid-ink: rgb(217 184 250 / .25);
+    --material: none;
+    background-color: #241431;
+    background-image:
+        linear-gradient(to right, var(--grid-ink) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px),
+        var(--material);
+    background-size: var(--aperture-cell) var(--aperture-cell), var(--aperture-cell) var(--aperture-cell), auto;
+}
+
+.aperture-wall {
+    z-index: 1;
+    --grid-ink: rgb(209 240 255 / .35);
+    background-color: rgba(14, 95, 145, 0.55);
+}
+
+.aperture-shutter .aperture-arm {
+    --grid-ink: rgb(131 230 232 / .38);
+    --material: repeating-linear-gradient(135deg, #153d45 0 6px, #0e262d 6px 12px);
+}
+
+.aperture-belt .aperture-arm {
+    --grid-ink: rgb(234 184 136 / .4);
+    --material: repeating-linear-gradient(153deg, #60412f 0 7px, #4b3126 7px 14px, #533b2d 14px 20px);
+}
+
+.aperture-shutter, .aperture-belt { pointer-events: none; }
+.aperture-arm-before { background-position: right top; }
+
+.aperture-stone {
+    --grid-ink: rgb(220 222 234 / .32);
+    --material: repeating-linear-gradient(160deg, #56545b 0 10px, #45424a 10px 17px, #4c4950 17px 24px);
+}
+
+.aperture-stone::after, #shutter_1::after, .aperture-belt-label {
+    position: absolute;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    padding: 2px 6px;
+    color: #fff;
+    background: #1a111b;
+    font: bold 13px/1.2 "Courier New", monospace;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.aperture-stone::after, #shutter_1::after { content: attr(id); }
+.aperture-stone::after {
+    left: 50%;
+    max-width: 100%;
+    padding-inline: 4px;
+    transform: translate(-50%, -50%);
+}
+#shutter_1::after { right: var(--label-right, 8px); }
+
+.aperture-lock {
+    --grid-ink: rgb(243 179 93 / .45);
+    --material: linear-gradient(#68322d, #3d191a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.aperture-lock i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #eabb78;
+    rotate: 45deg;
+}
+.aperture-lock i.is-lit { background: #ffcf7d; box-shadow: 0 0 10px #ffba52; }
+
+.aperture-key {
+    display: grid;
+    place-items: center;
+    border: 1px solid #e4a94f;
+    background: #6f461f55;
+    box-shadow: 0 0 16px #e9ac4d90;
+}
+.aperture-key::before {
+    content: "";
+    width: 43%;
+    height: 43%;
+    border: 2px solid #ffdb8c;
+    background: #a36e38;
+    rotate: 45deg;
+}
+
+#aperture-snake {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}
+#aperture-help {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: min(calc(50% + 100px), 90%);
+    width: max-content;
+    max-width: calc(100% - 16px);
+    margin: 0;
+    transform: translate(-50%, -100%);
+    color: #fff;
+    font: bold clamp(12px, 8dvh, 20px)/1.5 "Courier New", monospace;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 10px #fff;
+}
+#aperture-help.is-docked { top: calc(100% - min(24px, 5%)); }
+#aperture-help.is-moving { transition: top 1s linear; }
+
+.is-intro > #aperture-snake,
+.is-intro > #aperture-help { animation: aperture-blink .5s step-end 4; }
+
+@keyframes aperture-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

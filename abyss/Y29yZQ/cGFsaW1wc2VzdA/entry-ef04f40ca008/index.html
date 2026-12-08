@@ -8,15 +8,17 @@
     <link rel="stylesheet" href="/css/abyss.css">
     <link rel="stylesheet" href="/css/firewall-puzzle.css">
     <script type="module">
-        import { enterFirewallGame } from "/js/core/firewall-progress.js";
+        import { rememberFirewallGame } from "/js/core/firewall-progress.js?v=direct-entry";
 
-        if (enterFirewallGame(3)) document.querySelector("main").hidden = false;
+        rememberFirewallGame(3);
     </script>
+    <link rel="stylesheet" href="/css/page-controls.css">
 </head>
 <body>
-    <main class="firewall-puzzle" hidden>
+    <main class="firewall-puzzle">
         <h1>Palimpsest</h1>
         <a href="/abyss/Y29yZQ/">심연의 근원으로 돌아가기</a>
     </main>
+    <script type="module" src="/js/shared/page-controls.js"></script>
 </body>
 </html>
