@@ -3,8 +3,7 @@
 
 ## Code Structure
 * This game requires the players to explore the source code of the game itself.
-* To enable the players to do that, you must be extra careful to make the code as human-friendly and readable as possible.
-* This game is in korean. Write comments in source codes in Korean.
+* This game is in korean.
 
 ## 진행 상황 저장
 

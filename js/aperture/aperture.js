@@ -11,7 +11,6 @@ const help = document.querySelector("#aperture-help");
 const level = buildApertureLevel(world);
 const WALL_MARGIN = 50;
 const MAP_BOTTOM = level.mapHeight;
-// 첫 화면에서는 맵의 윗벽이 화면 위에 살짝 보이게 시작합니다.
 const startRow = Math.max(0, Math.min(49, Math.floor(((innerHeight - CELL) / 2 - 16) / CELL)));
 const goalCenter = { x: MAP_WIDTH / 2, y: level.goalCenterY };
 const { element: goal, area: goalArea } = createApertureGoal(world, goalCenter.x, goalCenter.y);
