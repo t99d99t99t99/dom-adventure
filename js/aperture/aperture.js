@@ -1,6 +1,6 @@
 import "/js/abyss-background.js";
 import { markFirewallSolved } from "/js/core/firewall-progress.js";
-import { createApertureGoal, playApertureVortex } from "/js/shared/aperture-goal.js";
+import { createApertureGoal, playApertureVortex } from "./aperture-goal.js";
 import { buildApertureLevel, CELL, MAP_WIDTH } from "./aperture-level.js";
 
 const canvas = document.querySelector("#aperture-snake");
