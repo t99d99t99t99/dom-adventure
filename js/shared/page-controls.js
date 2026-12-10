@@ -1,5 +1,7 @@
 import { resetProgress } from "../db.js";
 
+const gameHome = new URL("../../index.html", import.meta.url);
+
 const controls = document.createElement("aside");
 controls.className = "page-controls";
 controls.setAttribute("aria-label", "공통 메뉴");
@@ -26,5 +28,5 @@ dialog.addEventListener("click", event => {
 controls.querySelector(".page-controls__reset").addEventListener("click", () => {
     if (!window.confirm("저장된 진행 데이터를 모두 초기화할까요?")) return;
     resetProgress();
-    window.location.reload();
+    window.location.assign(gameHome.href);
 });
