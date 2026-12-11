@@ -1,5 +1,5 @@
 import "./shared/element.js";
-import { hasProgress, saveProgress } from "./db.js";
+import { hasProgress, saveProgress, unlockHelp, unlockHelpForPage } from "./db.js";
 import { randomErrorCharacter, randomErrorText } from "./shared/random-text.js";
 import {
     pulseBarrierNearNode,
@@ -8,6 +8,8 @@ import {
     revealAttacker,
     revealAbyssLink
 } from "./report-effects.js";
+
+unlockHelpForPage("report.html");
 
 const reportMessages = document.querySelector("#report-messages");
 let attackerIsCracked = false;
@@ -152,6 +154,8 @@ function inspectElement(element, node) {
     }
 
     if (isRestore) {
+        element.toggleAttribute("data-inspected", true);
+        unlockHelp("lookup");
         console.info(description);
         return;
     }
@@ -214,6 +218,7 @@ function startDomGraph() {
         const entries = [];
 
         function visit(element, depth, parent) {
+            if (element.matches("#help-dialog")) return;
             const entry = { element, depth, parent, x: 16 + depth * 28, y: 16 + entries.length * 58 };
             entries.push(entry);
             for (const child of element.children) {
@@ -288,8 +293,9 @@ function startDomGraph() {
     renderGraph();
     domGraphObserver = new MutationObserver((changes) => {
         // 제목이나 조사 결과의 글자만 바뀌면 노드 구조를 다시 그리지 않습니다.
-        const structureChanged = changes.some((change) => change.type === "attributes"
-            || [...change.addedNodes, ...change.removedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE));
+        const structureChanged = changes.some(change => !change.target.closest("#help-dialog")
+            && (change.type === "attributes"
+                || [...change.addedNodes, ...change.removedNodes].some(node => node.nodeType === Node.ELEMENT_NODE)));
         if (structureChanged) renderGraph();
     });
     domGraphObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["id"] });
@@ -310,6 +316,7 @@ async function showDomInspector() {
     addParagraph(reportMessages, message);
     console.info(message);
     inspector.hidden = false;
+    unlockHelp("dom");
     document.querySelector(".report-shell").classList.add("is-inspecting");
     startDomGraph();
 }
@@ -343,6 +350,11 @@ async function showDiagnosis() {
     repairButton.addEventListener("click", showDomInspector);
     reportMessages.append(repairButton);
 }
+
+document.getElementById("snake-restore").addEventListener("game-element-inspected", event => {
+    event.target.toggleAttribute("data-inspected", true);
+    unlockHelp("lookup", "method");
+});
 
 if (hasProgress("attackerCracked")) {
     crackAttacker(document.querySelector("#snake-attacker"), true);

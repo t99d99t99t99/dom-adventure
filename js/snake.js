@@ -1,4 +1,4 @@
-import { hasProgress, rememberPage, saveProgress } from "./db.js";
+import { hasProgress, rememberPage, saveProgress, unlockHelp } from "./db.js";
 
 rememberPage("snake.html");
 
@@ -145,8 +145,12 @@ function startTimedError(restored = false) {
     help.textContent = "";
     boardFrame.classList.add("is-distorted");
 
-    if (restored) errorMessage.hidden = false;
-    else window.setTimeout(() => { errorMessage.hidden = false; }, 3000);
+    function showError() {
+        errorMessage.hidden = false;
+        unlockHelp("devtools", "console");
+    }
+    if (restored) showError();
+    else window.setTimeout(showError, 3000);
 }
 
 function frame(now) {
@@ -212,6 +216,7 @@ function printGlitchToConsole(showPrompt = false) {
             "padding: 2px 5px; background: #202c35; color: #8ff7ff; font-size: 20px; font-weight: bold;",
             "font-size: 18px; font-weight: bold;"
         );
+        unlockHelp("call");
         return;
     }
 

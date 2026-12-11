@@ -60,8 +60,8 @@ scene.querySelector(".core-orbit").style.width = `${coreWidth * cellSize + 80}px
 scene.classList.add("is-ready");
 
 // 렌즈는 배치가 끝난 장면을 복제하므로 방화벽과 전선, 구체가 같은 비율로 확대됩니다.
-installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, coreHeight, readOnly: isPreview });
 watchCorePillars(scene.querySelector(".pillar-layer"), { persist: !isPreview });
+installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, coreHeight, readOnly: isPreview });
 watchFirewallProgress(scene, { observe: !isPreview });
 
 if (isPreview) {

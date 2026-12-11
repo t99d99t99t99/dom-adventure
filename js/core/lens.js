@@ -1,4 +1,5 @@
-import { loadLensId, saveLensId } from "../db.js";
+import { loadLensId, saveLensId, unlockHelp } from "../db.js";
+import { corePillars } from "./pillars.js?v=preview";
 
 // 렌즈가 방화벽을 비출 때 표시하는 문구입니다. 번호는 HTML의 data-firewall 값과 같습니다.
 const firewallHints = {
@@ -6,6 +7,8 @@ const firewallHints = {
     "2": "주소창에 /abyss/Y29yZQ/bGFieXJpbnRo/를 입력하세요. 각 페이지의 단서가 가리키는 디렉터리를 주소 끝에 이어 붙여 출구를 찾으세요.",
     "3": 'Chrome 개발자 도구의 소스 → 페이지에서 이 사이트의 js → core → palimpsest를 찾으세요. 바로 아래 폴더의 이름이 암호입니다. 콘솔에 palimpsest("폴더 이름") 형식으로 입력하세요.',
 };
+
+const firewallHelpEntries = { 1: ["viewport"], 2: ["address"], 3: ["sources", "argument"] };
 
 // l_x_y의 x, y는 코어 중심에서 오른쪽, 아래쪽으로 이동할 셀 수입니다.
 function readLensCoordinates(id) {
@@ -69,6 +72,7 @@ export function installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, 
             const dx = (nearestX - position[0]) / (lensWidth / 2);
             const dy = (nearestY - position[1]) / (lensHeight / 2);
             const illuminated = lens.parentNode === scene && dx * dx + dy * dy < 1;
+            firewall.dataset.illuminated = String(illuminated);
             // 빛이 닿으면 실제 힌트로 바꾸고, 벗어나면 HTML에 적힌 기본 문구로 돌립니다.
             const defaultHint = defaultHints[index];
             const hint = illuminated ? (firewallHints[firewall.dataset.firewall] ?? defaultHint) : defaultHint;
@@ -100,6 +104,20 @@ export function installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, 
                 inscription?.remove();
             }
         });
+    }
+
+    function revealHelpEntries() {
+        if (readOnly) return;
+        const entries = new Set();
+        for (const firewall of firewalls) {
+            const number = firewall.dataset.firewall;
+            if (corePillars[number].some(id => document.getElementById(id))) continue;
+            entries.add("coordinates");
+            if (firewall.dataset.illuminated === "true") {
+                for (const entry of firewallHelpEntries[number]) entries.add(entry);
+            }
+        }
+        if (entries.size) unlockHelp(...entries);
     }
 
     function moveLens(savePosition = false) {
@@ -146,6 +164,12 @@ export function installCoreLens({ scene, centerX, centerY, cellSize, coreWidth, 
     });
 
     moveLens();
+    revealHelpEntries();
+    if (!readOnly) {
+        const helpObserver = new MutationObserver(revealHelpEntries);
+        helpObserver.observe(scene.querySelector(".pillar-layer"), { childList: true });
+        helpObserver.observe(scene, { subtree: true, attributes: true, attributeFilter: ["data-illuminated"] });
+    }
     syncViewport();
     background.addEventListener("background-resize", syncViewport);
 }

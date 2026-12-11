@@ -85,10 +85,28 @@ const legacyPagePaths = new Map([
     ["73289e95f5bdf79005e6da5c509a13f7154655d7b1be", "abyss/Y29yZQ/bGFieXJpbnRo/"],
 ]);
 
+const helpBeforeReport = ["devtools", "console", "call"];
+const helpBeforeAbyss = [...helpBeforeReport, "dom", "lookup", "method"];
+const helpBeforeCore = [...helpBeforeAbyss, "create", "remove", "rename", "address"];
+const helpBeforeFirewall = [...helpBeforeCore, "coordinates"];
+const helpByPage = new Map([
+    ["report.html", helpBeforeReport],
+    ["abyss/", helpBeforeAbyss],
+    ["abyss/Y29yZQ/", helpBeforeCore],
+    ["abyss/Y29yZQ/YXBlcnR1cmU/entry-7c91e4b2a6d8/", [...helpBeforeFirewall, "viewport"]],
+    ["abyss/Y29yZQ/bGFieXJpbnRo/", helpBeforeFirewall],
+    ["abyss/Y29yZQ/bGFieXJpbnRo/north/", helpBeforeFirewall],
+    ["abyss/Y29yZQ/bGFieXJpbnRo/entry-3d9de2e32bd0/", helpBeforeFirewall],
+    ["abyss/Y29yZQ/cGFsaW1wc2VzdA/entry-ef04f40ca008/", [...helpBeforeFirewall, "sources", "argument"]],
+    ["demo-ending.html", [...helpBeforeFirewall, "viewport", "sources", "argument"]],
+]);
+
 const lastPageKey = "4a314274f5d8d791d69de83193cd66f076aa7fa7c7986eb6";
 const removedPillarsKey = "4be1e9225bf1c65df1cd00da127a463fafe0a4bb05f276c7";
 const lensIdKey = "4f1492deada6f5df3ca4f3a6e6d26195189f20632017c39d";
 const apertureProgressKey = "5ddc6de4d9bf1475ccd8c7d6e514767cbb59a71016ea96";
+const helpUnlockedKey = "a83ea21f50c46de725ff4157bce0f549cf01c3b65b2da5";
+const helpViewedKey = "f4125c6d37ab4a31b3a839c0867752bf09e6bce830d987";
 const gameRoot = new URL("../", import.meta.url);
 const firewallStates = ["locked", "open", "solved"];
 
@@ -183,10 +201,70 @@ export function saveApertureProgress(progress) {
     writeData(apertureProgressKey, progress);
 }
 
+function readHelpList(key) {
+    const entries = readData(key);
+    return new Set(Array.isArray(entries) ? entries.filter(entry => typeof entry === "string") : []);
+}
+
+export function loadUnlockedHelp() {
+    const unlocked = readHelpList(helpUnlockedKey);
+    // 도감이 생기기 전에 이미 지나온 단계도 기존 진행 기록에서 복원합니다.
+    if (!unlocked.has("call") && hasProgress("snakeError")) {
+        unlocked.add("devtools");
+        unlocked.add("console");
+        unlocked.add("call");
+    }
+    if (hasProgress("attackerCracked")) {
+        unlocked.add("dom");
+        unlocked.add("lookup");
+        unlocked.add("method");
+    }
+    const darkness = hasProgress("abyssDarkness");
+    const threat = hasProgress("abyssThreat");
+    const fear = hasProgress("abyssFear");
+    if (darkness) unlocked.add("create");
+    if (threat) unlocked.add("remove");
+    if (fear) unlocked.add("rename");
+    if ((!unlocked.has("lookup") && darkness && threat && fear) || hasProgress("labyrinthEntrance")) {
+        unlocked.add("address");
+    }
+    if (darkness || threat || fear) unlocked.add("lookup");
+    if (getFirewallState(1) !== "locked") unlocked.add("viewport");
+    if (getFirewallState(3) !== "locked") {
+        unlocked.add("sources");
+        unlocked.add("argument");
+    }
+    return unlocked;
+}
+
+export function unlockHelp(...entries) {
+    const unlocked = readHelpList(helpUnlockedKey);
+    if (entries.every(entry => unlocked.has(entry))) return;
+    writeData(helpUnlockedKey, [...new Set([...unlocked, ...entries])]);
+    window.dispatchEvent(new Event("help-unlocked"));
+}
+
+export function unlockHelpForPage(path) {
+    // 중간 페이지로 바로 진입해도 그 전에 익혔어야 할 기능을 도감에서 볼 수 있습니다.
+    const entries = helpByPage.get(path);
+    if (entries) unlockHelp(...entries);
+}
+
+export function loadViewedHelp() {
+    return readHelpList(helpViewedKey);
+}
+
+export function saveViewedHelp(entries) {
+    writeData(helpViewedKey, [...entries]);
+}
+
 export function rememberPage(path) {
     if (!Object.hasOwn(pageValues, path)) throw new RangeError("이어 하기 목록에 등록되지 않은 페이지입니다.");
     const value = pageValues[path];
-    const save = () => localStorage.setItem(lastPageKey, value);
+    const save = () => {
+        localStorage.setItem(lastPageKey, value);
+        unlockHelpForPage(path);
+    };
     save();
     // 브라우저가 이전 문서를 메모리에서 복원할 때도 마지막 방문 페이지가 바뀝니다.
     window.addEventListener("pageshow", event => {
@@ -204,5 +282,7 @@ export function resumeLastPage() {
 export function resetProgress() {
     for (const record of Object.values(progressRecords)) localStorage.removeItem(record.key);
     for (const record of Object.values(firewallRecords)) localStorage.removeItem(record.key);
-    for (const key of [lastPageKey, removedPillarsKey, lensIdKey, apertureProgressKey]) localStorage.removeItem(key);
+    for (const key of [lastPageKey, removedPillarsKey, lensIdKey, apertureProgressKey, helpUnlockedKey, helpViewedKey]) {
+        localStorage.removeItem(key);
+    }
 }

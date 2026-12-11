@@ -1,5 +1,7 @@
 import "/js/abyss-background.js";
 import { markFirewallSolved } from "/js/core/firewall-progress.js";
+import { setApertureHint } from "../shared/help-hints.js";
+import { unlockHelp } from "../db.js";
 import { createApertureGoal, playApertureVortex } from "./aperture-goal.js";
 import { buildApertureLevel, CELL, MAP_WIDTH } from "./aperture-level.js";
 
@@ -15,6 +17,12 @@ const startRow = Math.max(0, Math.min(49, Math.floor(((innerHeight - CELL) / 2 -
 const goalCenter = { x: MAP_WIDTH / 2, y: level.goalCenterY };
 const { element: goal, area: goalArea } = createApertureGoal(world, goalCenter.x, goalCenter.y);
 const STEP_MS = 125;
+const obstacleHints = [
+    [".aperture-shutter, .aperture-width-stop", "viewport", "브라우저 창의 너비를 바꾸면 셔터의 틈이 움직여요. 앞에 보이는 통로와 틈이 이어지는 곳을 찾아보세요."],
+    [".aperture-stone", "remove", "돌에 적힌 이름은 그 돌의 id예요. 길을 막고 있는 돌을 찾아 콘솔에서 치워 보세요."],
+    [".aperture-belt", "rename", "벨트 id 끝의 숫자는 틈의 가로 위치를 나타내요. 숫자를 바꿔서 틈과 앞쪽 통로를 이어 보세요."],
+    [".aperture-lock", null, "문에 꺼진 표시등이 있다면 아직 모아야 할 열쇠가 있어요. 다른 갈림길도 둘러보세요."]
+];
 const turnSound = new Audio("/assets/audio/snake-turn.mp3");
 turnSound.volume = 0.10;
 let solved = false;
@@ -103,6 +111,35 @@ function draw() {
         context.fillRect(segment.x - x + 1, segment.y - viewY + 1, CELL - 2, CELL - 2);
     });
 }
+
+setApertureHint(() => {
+    const [head] = snake;
+    const x = head.x - cameraX();
+    const y = head.y - cameraY(head.y);
+    const nextX = x + nextDirection.x * CELL;
+    const nextY = y + nextDirection.y * CELL;
+    const nearby = obstacleHints.flatMap(([selector, entry, hint]) =>
+        Array.from(world.querySelectorAll(selector), obstacle => {
+            const bounds = obstacle.getBoundingClientRect();
+            const dx = Math.max(0, bounds.left - x - CELL, x - bounds.right);
+            const dy = Math.max(0, bounds.top - y - CELL, y - bounds.bottom);
+            const solids = obstacle.matches("[data-solid]") ? [obstacle] : [...obstacle.querySelectorAll("[data-solid]")];
+            const blocksNext = solids.some(solid => overlapsCell(nextX, nextY, solid.getBoundingClientRect()));
+            return { distance: Math.hypot(dx, dy), blocksNext, entry, hint };
+        })
+    );
+    const obstacle = nearby.filter(item => item.blocksNext || item.distance <= 4 * CELL)
+        .sort((a, b) => Number(b.blocksNext) - Number(a.blocksNext) || a.distance - b.distance)[0];
+    if (obstacle) {
+        if (obstacle.entry) unlockHelp(obstacle.entry);
+        return obstacle.hint;
+    }
+    const bounds = goal.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < innerHeight && bounds.right > 0 && bounds.left < innerWidth) {
+        return "목표 지점으로 뱀의 머리를 움직여 보세요!";
+    }
+    return "방향키나 WASD를 눌러 보세요. 벽 앞에서 멈춘 뱀도 다른 방향에 길이 있으면 다시 움직일 수 있어요.";
+});
 
 function canMove(turn, solids) {
     const head = snake[0];

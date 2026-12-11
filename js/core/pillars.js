@@ -1,5 +1,11 @@
 import { loadRemovedPillars, saveRemovedPillars } from "../db.js";
 
+export const corePillars = {
+    1: ["pillar_1", "pillar_4", "pillar_5"],
+    2: ["pillar_2", "pillar_6", "pillar_7"],
+    3: ["pillar_3", "pillar_8", "pillar_9"]
+};
+
 export function watchCorePillars(layer, { persist = true } = {}) {
     const pillars = [...layer.querySelectorAll(":scope > .thorn-pillar")];
     const pillarIds = new Map(pillars.map(pillar => [pillar, pillar.id]));

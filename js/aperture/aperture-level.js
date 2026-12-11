@@ -97,6 +97,7 @@ export function buildApertureLevel(world) {
 
     function addWidthStop(y, gapX, gapWidth) {
         const stop = wall(gapX, y, gapWidth, STRIP_HEIGHT);
+        stop.classList.add("aperture-width-stop");
         widthStops.push({ stop, y, gapX, gapWidth });
     }
 
