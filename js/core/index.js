@@ -1,7 +1,8 @@
-import { installCoreLens } from "./lens.js?v=firewall-entry-label";
+import { installCoreLens } from "./lens.js?v=veil";
 import { watchCorePillars } from "./pillars.js?v=preview";
 import { installApertureEntry } from "./aperture.js";
 import { watchFirewallProgress } from "./firewall-progress.js?v=preview";
+import { installPalimpsestEntry } from "./palimpsest.js?v=veil";
 import { initializeFirewallStates, rememberPage } from "../db.js";
 
 const isPreview = window.parent !== window && new URLSearchParams(location.search).has("labyrinth-preview");
@@ -9,7 +10,7 @@ const isPreview = window.parent !== window && new URLSearchParams(location.searc
 if (!isPreview) {
     rememberPage("abyss/Y29yZQ/");
     initializeFirewallStates();
-    await import("./palimpsest.js?v=tree");
+    installPalimpsestEntry();
 }
 
 // 경로를 바꾸려면 tools/route.py를 수정한 뒤 python3 tools/route.py --export를 실행합니다.

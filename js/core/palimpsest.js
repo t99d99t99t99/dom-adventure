@@ -1,16 +1,33 @@
-import { getFirewallState } from "../db.js";
+import { getFirewallState, unlockHelp } from "../db.js";
+import { setDomGuardRules } from "../shared/dom-guard.js";
 import { setFirewallProgress } from "./firewall-progress.js";
-import "./palimpsest/placeholder.js";
-import { restorationWord } from "./palimpsest/echo/index.js";
 
-export function palimpsest(password) {
-    if (getFirewallState(3) !== "locked") return "이미 열린 방화벽입니다.";
-    if (typeof password !== "string" || password.trim().normalize() !== restorationWord) {
-        return "암호가 맞지 않습니다. 소스 파일을 다시 확인하세요.";
+export function installPalimpsestEntry() {
+    const firewall = document.querySelector('.firewall[data-firewall="3"]');
+    const veil = document.getElementById("veil");
+
+    firewall.addEventListener("game-element-inspected", () => {
+        if (getFirewallState(3) !== "locked") return;
+        unlockHelp("inspect");
+        console.info("개발자 도구 왼쪽 위의 검사 모드 버튼을 누르고, 페이지 오른쪽 아래 공간을 휘저으세요.");
+    });
+
+    setDomGuardRules(veil, {
+        onRemove() {
+            if (getFirewallState(3) === "locked") setFirewallProgress(3, "open");
+            return true;
+        }
+    });
+
+    function restoreVeil() {
+        if (getFirewallState(3) === "locked") {
+            veil.hidden = false;
+        } else {
+            veil.remove();
+        }
     }
-    setFirewallProgress(3, "open");
-    return "기록을 복원했습니다. 세 번째 방화벽의 입장 링크가 열렸습니다.";
-}
 
-// 개발자 도구의 콘솔에서 명령을 직접 실행할 수 있게 등록합니다.
-window.palimpsest = palimpsest;
+    restoreVeil();
+    window.addEventListener("pageshow", restoreVeil);
+    window.addEventListener("storage", restoreVeil);
+}

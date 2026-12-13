@@ -2,16 +2,16 @@
     position: absolute;
     display: grid;
     place-items: center;
-    border: 1px solid #b775ee;
+    border: 1px solid var(--aperture-accent);
     border-radius: 50%;
-    background: radial-gradient(circle, #995ae668, #35174888 50%, #9673ad24 70%, transparent 71%);
-    box-shadow: 0 0 24px #bc64e762, inset 0 0 18px #bc64e756;
+    background: radial-gradient(circle, #45bec866, #113e4988 50%, #4fb6be24 70%, transparent 71%);
+    box-shadow: 0 0 24px #53cbd35c, inset 0 0 18px #53cbd34a;
 }
 .aperture-goal::before {
     content: "";
     width: 38%;
     height: 38%;
-    border: 2px solid #f0caff;
+    border: 2px solid #caf9fb;
     rotate: 45deg;
 }
 .aperture-goal.is-absorbing {

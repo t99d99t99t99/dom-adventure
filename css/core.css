@@ -15,6 +15,12 @@
 }
 .core-scene.is-ready { visibility: visible; }
 
+.core-veil {
+    position: absolute;
+    inset: 50% 0 0 50%;
+    z-index: 1;
+}
+
 .wire-map { position: absolute; inset: 0; pointer-events: none; }
 .wire-image { position: absolute; inset: 0; width: 100%; height: 100%; }
 .core-north-trail {

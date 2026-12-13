@@ -68,6 +68,11 @@ export const helpCatalog = [
         command: ["window.innerWidth"]
     },
     {
+        id: "inspect",
+        title: "검사 모드로 요소 찾기",
+        description: "개발자 도구 왼쪽 위의 검사 모드 버튼을 누르고 페이지 위에서 마우스를 움직이면, 포인터 아래 요소의 정보가 표시돼요. 클릭하면 요소 탭에서 해당 HTML을 선택할 수 있어요."
+    },
+    {
         id: "sources",
         title: "소스 파일과 폴더 찾기",
         description: "개발자 도구의 소스(Sources) → 페이지(Page)에서 현재 사이트 아래의 폴더를 펼치세요. 파일을 선택하면 코드와 주석을 읽을 수 있어요."
@@ -75,7 +80,7 @@ export const helpCatalog = [
     {
         id: "argument",
         title: "함수에 값 전달하기",
-        description: "함수에 전달할 값은 괄호 안에 써요. 글자를 전달할 때는 따옴표로 감싸요. 첫 칸에는 함수 이름을, 두 번째 칸에는 전달할 글을 넣으면 괄호와 따옴표가 자동으로 붙어요. 예를 들어 세 번째 방화벽에서는 첫 칸에 `palimpsest`, 두 번째 칸에 소스에서 찾은 폴더 이름만 넣으세요.",
+        description: "함수에 전달할 값은 괄호 안에 써요. 글자를 전달할 때는 따옴표로 감싸요. 첫 칸에는 함수 이름을, 두 번째 칸에는 전달할 글을 넣으면 괄호와 따옴표가 자동으로 붙어요.",
         command: [{ label: "함수 이름", type: "function" }, "(", { label: "전달할 글" }, ")"]
     }
 ];

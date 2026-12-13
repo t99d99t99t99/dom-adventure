@@ -9,8 +9,7 @@ const abyssBarriers = [
 
 const firewallHints = {
     1: "이제 드러난 요소를 콘솔에서 조사해 보세요. 그런 다음 개발자 도구를 브라우저 오른쪽에 붙이고 왼쪽 경계를 드래그해 보세요. 조사해서 나온 안내에 따라 방화벽에 적힌 너비에 맞추고 잠시 기다리면 돼요.",
-    2: "두 번째 방화벽을 조사해 보면 미로 입구의 경로가 적혀 있어요. 주소창에서 사이트 주소 뒤의 경로를 그 경로로 바꿔 보세요.",
-    3: "이제 드러난 요소를 콘솔에서 조사해 보세요. 그런 다음 개발자 도구에서 “소스” 탭을 열고, 방화벽에 적힌 경로를 따라 폴더를 펼쳐 보세요. 암호를 찾으면 방화벽이 알려 준 명령어로 콘솔에 입력해 보세요."
+    2: "두 번째 방화벽을 조사해 보면 미로 입구의 경로가 적혀 있어요. 주소창에서 사이트 주소 뒤의 경로를 그 경로로 바꿔 보세요."
 };
 const noHint = "이 화면에서 볼 수 있는 힌트가 없어요.";
 
@@ -60,6 +59,9 @@ function coreHint(scene) {
         const id = scene.querySelector(".lens-id-label").textContent || lens?.id;
         const hint = '이제 푸른 렌즈를 방화벽 쪽으로 옮겨 보세요. 렌즈 id의 두 숫자를 바꾸면 가로와 세로로 움직일 수 있어요. 예를 들어 렌즈를 (10, 5)로 옮기고 싶다면 콘솔에 `element("${현재 렌즈 id}").id = "l_10_5"`라고 입력하면 돼요.';
         return hint.replace('"${현재 렌즈 id}"', () => JSON.stringify(id));
+    }
+    if (number === "3") {
+        return `콘솔에서 \`element(${JSON.stringify(target.id)})\`를 입력해 세 번째 방화벽을 조사해 보세요.`;
     }
     return firewallHints[number];
 }

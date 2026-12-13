@@ -18,6 +18,31 @@ function place(element, x, y, width, height) {
         width: `${width * CELL}px`,
         height: `${height * CELL}px`
     });
+    if (element.classList.contains("aperture-wall")) {
+        element.style.setProperty("--aperture-wall-origin", `${-x * CELL}px ${-y * CELL}px`);
+    }
+}
+
+function setWallTextures(world) {
+    // 텍스처의 픽셀 하나가 맵의 한 셀입니다. 두 텍스처 사이를 서서히 섞습니다.
+    const tileCells = 16;
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = tileCells;
+    const context = tile.getContext("2d");
+    if (!context) return;
+    world.style.setProperty("--aperture-wall-tile", `${tileCells * CELL}px`);
+
+    for (const property of ["--aperture-wall-texture", "--aperture-wall-texture-alt"]) {
+        for (let y = 0; y < tileCells; y += 1) {
+            for (let x = 0; x < tileCells; x += 1) {
+                const shade = Math.floor(Math.random() * 19) - 9;
+                const tint = Math.floor(Math.random() * 7) - 3;
+                context.fillStyle = `rgb(${99 + shade} ${138 + shade + tint} ${121 + shade - tint})`;
+                context.fillRect(x, y, 1, 1);
+            }
+        }
+        world.style.setProperty(property, `url("${tile.toDataURL()}")`);
+    }
 }
 
 function makeBox(parent, className, rect, solid = true) {
@@ -40,8 +65,13 @@ function buildMaze(wall, top) {
         [3, 7], [3, 9], [0, 9], [0, 11], [4, 11], [4, 10], [6, 10], [6, 13], [3, 13]
     ];
     const deadEnds = [
-        [[4, 1], [5, 1]], [[1, 3], [0, 3]], [[3, 5], [3, 4]],
-        [[7, 5], [6, 5]], [[5, 7], [5, 8]], [[1, 9], [1, 8]], [[2, 11], [2, 12]]
+        [[4, 1], [5, 1], [6, 1], [7, 1], [7, 2]],
+        [[1, 3], [0, 3], [0, 2], [0, 1], [1, 1]],
+        [[3, 5], [3, 4], [2, 4], [2, 3], [3, 3]],
+        [[7, 5], [6, 5], [6, 6], [5, 6], [4, 6]],
+        [[5, 7], [5, 8], [4, 8], [4, 9], [5, 9]],
+        [[1, 9], [1, 8], [0, 8], [0, 7], [0, 6]],
+        [[2, 11], [2, 12], [1, 12], [0, 12], [0, 13]]
     ];
 
     function carve(path) {
@@ -76,6 +106,7 @@ function buildMaze(wall, top) {
 }
 
 export function buildApertureLevel(world) {
+    setWallTextures(world);
     const progress = loadApertureProgress();
     const stones = new Map();
     const keys = new Map();

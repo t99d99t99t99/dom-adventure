@@ -97,8 +97,8 @@ const helpByPage = new Map([
     ["abyss/Y29yZQ/bGFieXJpbnRo/", helpBeforeFirewall],
     ["abyss/Y29yZQ/bGFieXJpbnRo/north/", helpBeforeFirewall],
     ["abyss/Y29yZQ/bGFieXJpbnRo/entry-3d9de2e32bd0/", helpBeforeFirewall],
-    ["abyss/Y29yZQ/cGFsaW1wc2VzdA/entry-ef04f40ca008/", [...helpBeforeFirewall, "sources", "argument"]],
-    ["demo-ending.html", [...helpBeforeFirewall, "viewport", "sources", "argument"]],
+    ["abyss/Y29yZQ/cGFsaW1wc2VzdA/entry-ef04f40ca008/", [...helpBeforeFirewall, "inspect"]],
+    ["demo-ending.html", [...helpBeforeFirewall, "viewport", "inspect"]],
 ]);
 
 const lastPageKey = "4a314274f5d8d791d69de83193cd66f076aa7fa7c7986eb6";
@@ -230,10 +230,7 @@ export function loadUnlockedHelp() {
     }
     if (darkness || threat || fear) unlocked.add("lookup");
     if (getFirewallState(1) !== "locked") unlocked.add("viewport");
-    if (getFirewallState(3) !== "locked") {
-        unlocked.add("sources");
-        unlocked.add("argument");
-    }
+    if (getFirewallState(3) !== "locked") unlocked.add("inspect");
     return unlocked;
 }
 

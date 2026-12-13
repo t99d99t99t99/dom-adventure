@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0c0306">
+    <meta name="theme-color" content="#15180f">
     <title>Aperture · 조리개</title>
     <link rel="stylesheet" href="/css/abyss.css">
     <link rel="stylesheet" href="./aperture.css">
@@ -22,8 +22,12 @@
     <link rel="stylesheet" href="/css/page-controls.css">
 </head>
 <body>
-    <pre class="abyss-background" data-abyss-background aria-hidden="true"></pre>
     <main>
+        <div class="aperture-backdrop" aria-hidden="true">
+            <div class="aperture-fog">
+                <pre class="abyss-background" data-abyss-background></pre>
+            </div>
+        </div>
         <div id="aperture-world"></div>
         <canvas id="aperture-snake" aria-hidden="true"></canvas>
         <p id="aperture-help">방향키 또는 WASD로 이동</p>

@@ -5,10 +5,10 @@ import { corePillars } from "./pillars.js?v=preview";
 const firewallHints = {
     "1": "Chrome에서 개발자 도구를 열고 브라우저 오른쪽에 붙이세요. 개발자 도구의 왼쪽 경계를 클릭한 채 좌우로 드래그하면 페이지 크기가 숫자로 표시됩니다. 너비가 777px이 되는 곳에서 놓고 7.77초 동안 그대로 두세요. 방화벽이 푸른색으로 바뀌면 클릭해 들어갈 수 있습니다.",
     "2": "주소창에 /abyss/Y29yZQ/bGFieXJpbnRo/를 입력하세요. 각 페이지의 단서가 가리키는 디렉터리를 주소 끝에 이어 붙여 출구를 찾으세요.",
-    "3": 'Chrome 개발자 도구의 소스 → 페이지에서 이 사이트의 js → core → palimpsest를 찾으세요. 바로 아래 폴더의 이름이 암호입니다. 콘솔에 palimpsest("폴더 이름") 형식으로 입력하세요.',
+    "3": "콘솔에서 이 방화벽 요소를 조사하세요.",
 };
 
-const firewallHelpEntries = { 1: ["viewport"], 2: ["address"], 3: ["sources", "argument"] };
+const firewallHelpEntries = { 1: ["viewport"], 2: ["address"], 3: [] };
 
 // l_x_y의 x, y는 코어 중심에서 오른쪽, 아래쪽으로 이동할 셀 수입니다.
 function readLensCoordinates(id) {

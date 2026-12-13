@@ -1,4 +1,4 @@
-import "/js/abyss-background.js";
+import "../abyss-background.js";
 import { markFirewallSolved } from "/js/core/firewall-progress.js";
 import { setApertureHint } from "../shared/help-hints.js";
 import { unlockHelp } from "../db.js";
@@ -44,6 +44,7 @@ let blocked = false;
 world.style.width = `${MAP_WIDTH}px`;
 world.style.height = `${MAP_BOTTOM}px`;
 world.style.setProperty("--aperture-cell", `${CELL}px`);
+game.style.setProperty("--aperture-map-width", `${MAP_WIDTH}px`);
 
 function resizeCanvas() {
     const ratio = window.devicePixelRatio || 1;
@@ -77,7 +78,7 @@ function snakeOverlapsObstacle(solids, offsetY = 0) {
 }
 
 function occupiedByPage(x, y) {
-    return [...document.body.querySelectorAll("body > :not(main, [data-abyss-background]), main > :not(#aperture-world, #aperture-snake)")]
+    return [...document.body.querySelectorAll("body > :not(main), main > :not(.aperture-backdrop, #aperture-world, #aperture-snake)")]
         .some((element) => {
             const style = getComputedStyle(element);
             if (element.closest("[hidden]") || style.visibility !== "visible" || Number(style.opacity) === 0) return false;
@@ -105,6 +106,10 @@ function draw() {
     const x = cameraX();
     const viewY = cameraY(snake[0].y);
     world.style.transform = `translate(${-x}px, ${-viewY}px)`;
+    // 무늬의 가로 기준은 맵 중앙, 세로 기준은 창 중앙입니다.
+    game.style.setProperty("--aperture-map-offset-x", `${MAP_WIDTH / 2 - x - innerWidth / 2}px`);
+    const floorInsets = [-viewY, innerWidth - MAP_WIDTH + x, innerHeight - MAP_BOTTOM + viewY, -x];
+    game.style.setProperty("--aperture-floor-clip", `inset(${floorInsets.map(inset => `${Math.max(0, inset)}px`).join(" ")})`);
     context.clearRect(0, 0, innerWidth, innerHeight);
     snake.forEach((segment, index) => {
         context.fillStyle = index === 0 ? "#fff" : "#c8c8c8";
