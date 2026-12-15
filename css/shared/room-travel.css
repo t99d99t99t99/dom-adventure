@@ -1,0 +1,114 @@
+.labyrinth-game {
+    --sign-width: clamp(50px, 16vw, 144px);
+    --sign-gap: clamp(4px, 1vw, 12px);
+}
+
+.labyrinth-game.is-travelling { overflow: hidden; }
+
+html:has(.labyrinth-room-preview), .labyrinth-room-preview { background: transparent; }
+.labyrinth-room-preview .stage-backdrop, .labyrinth-room-preview .page-controls { display: none; }
+
+.labyrinth-room-trail {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+.labyrinth-game.is-travelling:not(.is-camera-moving) .labyrinth-room-trail { visibility: hidden; }
+
+.labyrinth-trail-branch, .labyrinth-travel-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    background: url("/assets/labyrinth-trail.svg") center top repeat-y;
+    translate: -50% 0;
+    transform-origin: center top;
+}
+
+.labyrinth-trail-branch { height: 110vmax; }
+:is(.labyrinth-trail-branch, .labyrinth-travel-line)[data-direction="north"] { rotate: 180deg; }
+:is(.labyrinth-trail-branch, .labyrinth-travel-line)[data-direction="east"] { rotate: -90deg; }
+:is(.labyrinth-trail-branch, .labyrinth-travel-line)[data-direction="west"] { rotate: 90deg; }
+
+.labyrinth-travel-line {
+    position: fixed;
+    pointer-events: none;
+}
+.labyrinth-game[data-travel-axis="x"] .labyrinth-trail-branch:is([data-direction="east"], [data-direction="west"]),
+.labyrinth-game[data-travel-axis="y"] .labyrinth-trail-branch:is([data-direction="north"], [data-direction="south"]) {
+    visibility: hidden;
+}
+
+.labyrinth-travel-preview {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+.labyrinth-travel-preview.is-core { top: -65vh; height: 165vh; }
+.labyrinth-travel-preview.is-ready { visibility: visible; }
+.labyrinth-room.is-waiting-for-room { visibility: hidden; }
+
+.labyrinth-room {
+    width: min(var(--stage-width, 680px), calc(100vw - 2 * (var(--sign-width) + var(--sign-gap) + 6px)));
+    padding: clamp(16px, 4vw, 32px);
+    background: var(--room-surface);
+    border: 1px solid var(--room-border);
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--room-shadow);
+}
+
+.labyrinth-room code { color: var(--room-label-color); }
+
+.labyrinth-map { position: absolute; inset: 0; pointer-events: none; }
+.labyrinth-sign {
+    position: absolute;
+    width: var(--sign-width);
+    padding: 5px 4px;
+    border: 1px solid var(--room-border);
+    background: var(--room-sign-surface);
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+}
+.labyrinth-sign[data-direction="north"], .labyrinth-sign[data-direction="south"] {
+    left: 50%;
+    translate: -50% 0;
+    width: max(120px, var(--sign-width));
+}
+.labyrinth-sign[data-direction="north"] { bottom: calc(100% + var(--sign-gap)); }
+.labyrinth-sign[data-direction="south"] { top: calc(100% + var(--sign-gap)); }
+.labyrinth-sign[data-direction="east"], .labyrinth-sign[data-direction="west"] {
+    top: 50%;
+    translate: 0 -50%;
+}
+.labyrinth-sign[data-direction="east"] { left: calc(100% + var(--sign-gap)); }
+.labyrinth-sign[data-direction="west"] { right: calc(100% + var(--sign-gap)); }
+
+@media (max-width: 590px) {
+    .labyrinth-sign { font-size: .74rem; }
+    .labyrinth-sign[data-direction="east"] code, .labyrinth-sign[data-direction="west"] code {
+        font-size: .68rem;
+        white-space: nowrap;
+    }
+    .labyrinth-sign[data-direction="east"] .sign-arrow, .labyrinth-sign[data-direction="west"] .sign-arrow {
+        display: block;
+    }
+}
+
+.labyrinth-sign.is-incoming {
+    width: auto;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--room-label-color);
+    font-size: 1.4rem;
+    line-height: 1;
+    text-shadow: 0 0 4px var(--room-surface), 0 0 8px var(--room-surface);
+}

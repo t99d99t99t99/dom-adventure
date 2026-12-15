@@ -1,3 +1,6 @@
+@import url("/css/shared/stage-props.css");
+@import url("/css/shared/grid-snake.css");
+
 :root {
     --aperture-accent: #68dde8;
     background: #15180f;
@@ -78,18 +81,6 @@ main { position: fixed; inset: 0; overflow: clip; }
     position: absolute;
 }
 
-/* 격자는 각 장애물 자체의 배경 첫 층입니다. 장애물 위치와 같이 이동합니다. */
-.aperture-solid {
-    --grid-ink: rgb(158 225 231 / .25);
-    --material: none;
-    background-color: #102b34;
-    background-image:
-        linear-gradient(to right, var(--grid-ink) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px),
-        var(--material);
-    background-size: var(--aperture-cell) var(--aperture-cell), var(--aperture-cell) var(--aperture-cell), auto;
-}
-
 .aperture-wall {
     z-index: 1;
     background-color: #638a79;
@@ -129,26 +120,12 @@ main { position: fixed; inset: 0; overflow: clip; }
     .aperture-wall::before { animation: none; }
 }
 
-.aperture-shutter .aperture-arm {
-    --grid-ink: rgb(131 230 232 / .38);
-    --material: repeating-linear-gradient(135deg, #225863 0 6px, #163943 6px 12px);
-}
-
-.aperture-shutter .aperture-arm-before { box-shadow: inset -3px 0 var(--aperture-accent); }
-.aperture-shutter .aperture-arm-after { box-shadow: inset 3px 0 var(--aperture-accent); }
-
 .aperture-belt .aperture-arm {
     --grid-ink: rgb(234 184 136 / .4);
     --material: repeating-linear-gradient(153deg, #60412f 0 7px, #4b3126 7px 14px, #533b2d 14px 20px);
 }
 
 .aperture-shutter, .aperture-belt { pointer-events: none; }
-.aperture-arm-before { background-position: right top; }
-
-.aperture-stone {
-    --grid-ink: rgb(220 222 234 / .32);
-    --material: repeating-linear-gradient(160deg, #56545b 0 10px, #45424a 10px 17px, #4c4950 17px 24px);
-}
 
 .aperture-stone::after, #shutter_1::after, .aperture-belt-label {
     position: absolute;
@@ -199,15 +176,7 @@ main { position: fixed; inset: 0; overflow: clip; }
     z-index: 2;
     left: 50%;
     top: min(calc(50% + 100px), 90%);
-    width: max-content;
-    max-width: calc(100% - 16px);
-    margin: 0;
     transform: translate(-50%, -100%);
-    color: #fff;
-    font: bold clamp(12px, 8dvh, 20px)/1.5 "Courier New", monospace;
-    text-align: center;
-    overflow-wrap: anywhere;
-    text-shadow: 0 0 10px #fff;
 }
 #aperture-help.is-docked { top: calc(100% - min(24px, 5%)); }
 #aperture-help.is-moving { transition: top 1s linear; }

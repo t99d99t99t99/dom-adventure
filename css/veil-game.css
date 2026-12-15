@@ -1,3 +1,5 @@
+@import url("./shared/stage-props.css");
+
 :root {
     background: #1b140d;
     --stage-background: #1b140d;
@@ -126,27 +128,6 @@
     box-shadow: 0 0 24px rgb(var(--live-rgb) / .6);
 }
 
-.veil-frame {
-    z-index: 5;
-    width: var(--frame-width);
-    height: var(--frame-height);
-    display: grid;
-    place-items: center;
-    border: 6px solid #9a7551;
-    background:
-        radial-gradient(ellipse at center, #684b38ac, #2c1e17eb),
-        linear-gradient(160deg, #76583e, #221912);
-    box-shadow: 0 8px 18px #110904d9, inset 0 0 0 1px #dfb9876c;
-    transition: left .35s ease, top .35s ease;
-}
-.veil-frame code {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 50%;
-    translate: -50% 0;
-    background: rgb(27 20 13 / .65);
-    padding: 2px 4px;
-}
 .veil-lamp-clue {
     z-index: 3;
     left: calc(50% + var(--cross-start-x));
@@ -154,27 +135,6 @@
     padding: 3px 7px;
     border: 1px solid #a6794f;
     background: #2b1e14;
-}
-.veil-frame-mark {
-    width: 43%;
-    aspect-ratio: 1;
-    color: #ddb789;
-    pointer-events: none;
-}
-.mark-circle { border: 2px solid currentColor; border-radius: 50%; }
-.mark-triangle {
-    background: currentColor;
-    clip-path: polygon(50% 7%, 98% 91%, 2% 91%, 50% 7%, 50% 18%, 11% 86%, 89% 86%, 50% 18%);
-}
-.mark-diamond {
-    width: 34%;
-    border: 2px solid currentColor;
-    rotate: 45deg;
-}
-.mark-cross {
-    background:
-        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
-        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
 }
 .is-bridged .core-frame {
     border-color: #c1d7dc;

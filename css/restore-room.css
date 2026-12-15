@@ -1,0 +1,293 @@
+@import url("./shared/grid-snake.css");
+@import url("./shared/stage-props.css");
+
+:root.restore-theme {
+    color-scheme: dark;
+    --stage-background: #000;
+    --stage-text: #dedede;
+    --restore-surface: #0d0d0d;
+    --restore-edge: #626262;
+    --restore-accent: #202020;
+}
+
+.restore-theme:not(:has(.labyrinth-room-preview)) { background: var(--stage-background); }
+
+.restore-room {
+    --room-surface: var(--restore-surface);
+    --room-border: var(--restore-edge);
+    --room-shadow: none;
+    --room-sign-surface: var(--restore-accent);
+    --room-label-color: var(--stage-text);
+    padding: 0;
+    overflow: hidden;
+}
+
+.restore-tag-background {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    color: #613484;
+    font-weight: 700;
+}
+
+.restore-tag-background span {
+    position: absolute;
+    translate: -50% -50%;
+    filter: blur(.75px);
+    opacity: 0;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .restore-tag-background span { opacity: .6; }
+}
+
+.restore-room__content {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.restore-room__content p { margin: 0; }
+.restore-room .restore-board {
+    width: min(100%, 40svh, 280px);
+    border-color: var(--restore-edge);
+    background:
+        linear-gradient(90deg, #292929 1px, transparent 1px) 0 0 / var(--cell) 100%,
+        linear-gradient(#292929 1px, transparent 1px) 0 0 / 100% var(--cell),
+        #080808;
+    box-shadow: none;
+}
+
+.restore-room .restore-board::before {
+    border-color: var(--restore-edge);
+    background: repeating-linear-gradient(-45deg, #515151 0 2px, #191919 2px 6px);
+}
+
+.restore-room .restore-board__segment { background: #8c8c8c; }
+.restore-room .restore-board__head { background: var(--stage-text); }
+
+.restore-room__placeholder {
+    width: calc(var(--restore-map-width) + 2px);
+    height: calc(var(--restore-map-height) + 2px);
+    justify-self: start;
+    /* 격자는 상자의 1px 테두리 안쪽에서 시작합니다. */
+    margin-left: max(99px, calc(50% - var(--restore-map-width) / 2 - 1px));
+    padding: 0;
+}
+
+.restore-room:has(.restore-room__placeholder) { grid-template-columns: minmax(0, 1fr); }
+
+.restore-room-grid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-image: linear-gradient(90deg, #242424 1px, transparent 1px),
+        linear-gradient(#242424 1px, transparent 1px);
+    background-size: var(--restore-cell) var(--restore-cell);
+}
+
+.restore-room-grid .restore-board__segment {
+    position: absolute;
+    z-index: 4;
+    top: 1px;
+    left: 1px;
+    width: calc(var(--restore-cell) - 2px);
+    height: calc(var(--restore-cell) - 2px);
+    background: #c8c8c8;
+}
+
+.restore-room-grid .restore-board__head { background: #fff; }
+
+.restore-room-grid > div { position: absolute; }
+
+.restore-wall {
+    background: #1a1920;
+    box-shadow: inset 0 1px #24222b;
+}
+
+.restore-shutter-arm {
+    background: repeating-linear-gradient(135deg, #282632 0 8px, #363242 8px 16px);
+    box-shadow: inset var(--gap-stroke-offset) 0 #aa98bf, inset 0 1px #8b809d, inset 0 -1px #746784;
+}
+
+.restore-shutter-arm.is-left { --gap-stroke-offset: -2px; }
+.restore-shutter-arm.is-right { --gap-stroke-offset: 2px; }
+
+.restore-shutter-mark {
+    border-inline: 1px dashed #ae95ce;
+    pointer-events: none;
+}
+
+.restore-door,
+.restore-socket {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--restore-frame-color);
+}
+
+.restore-room-grid [data-mark]::after {
+    content: "";
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--restore-frame-color);
+}
+
+.restore-room-grid [data-mark="circle"]::after { border-radius: 50%; }
+.restore-room-grid [data-mark="diamond"]::after { rotate: 45deg; }
+
+.restore-door {
+    background: #121116;
+    z-index: 1;
+}
+
+.restore-door.is-open { background: transparent; border-style: dashed; opacity: .55; }
+.restore-socket, .restore-frame-parking { background: #14131a; border-style: dashed; }
+.restore-frame-parking { border: 1px dashed #8d8297; }
+
+.restore-frame {
+    z-index: 2;
+    border: 4px solid var(--restore-frame-color);
+    background: #17151d33;
+    box-shadow: 0 0 7px var(--restore-frame-color), inset 0 0 5px var(--restore-frame-color);
+}
+
+.restore-exit {
+    --portal-outline: polygon(28% 0, 72% 0, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0 72%, 0 28%);
+    --portal-light: #cfaaff;
+    --portal-core: #f3eaff;
+    isolation: isolate;
+    filter: drop-shadow(0 0 7px #b283ed9e) drop-shadow(0 0 15px #7850c76e);
+}
+
+.restore-exit::before, .restore-exit::after {
+    content: "";
+    position: absolute;
+    clip-path: var(--portal-outline);
+}
+
+.restore-exit::before {
+    inset: 0;
+    background: repeating-conic-gradient(from -22.5deg,
+        #574088 0deg, #9566ca 14deg, #fff0ff 23deg,
+        var(--portal-light) 34deg, #6f48a6 51deg, #574088 90deg);
+}
+
+.restore-exit::after {
+    inset: 3%;
+    background:
+        radial-gradient(circle, #fff 0%, var(--portal-core) 4%, var(--portal-light) 11%, #8160ba8c 23%, transparent 52%),
+        repeating-radial-gradient(circle, transparent 0 10px, #d9bfff25 12px, transparent 14px),
+        repeating-conic-gradient(from 22.5deg, #333052 0deg, #221538 27deg, #49316e 55deg, #333052 90deg);
+}
+
+.restore-exit.is-complete { --portal-light: #89bdff; --portal-core: #dcf4ff; }
+
+.restore-room__help {
+    position: absolute;
+    top: calc(100% + 34px);
+    left: clamp(0px, calc(50vw - 100px), 50%);
+    max-width: calc(100vw - 16px);
+    transform: translateX(-50%);
+}
+
+.restore-room .labyrinth-sign { pointer-events: none; }
+
+.restore-ending {
+    --letterbox: clamp(28px, 9svh, 92px);
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #eee;
+    text-align: center;
+}
+
+.restore-ending.is-covered, .restore-ending__wipe { background: #000; }
+.restore-ending[hidden], .restore-ending [hidden] { display: none; }
+.is-ending-scene .page-controls { display: none; }
+
+.restore-ending__wipe {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0);
+}
+
+.restore-ending__picture {
+    position: absolute;
+    inset: var(--letterbox) 0;
+    overflow: hidden;
+    background: #07070d;
+}
+
+.restore-ending__board {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.restore-ending__props { position: absolute; inset: 0; pointer-events: none; }
+.restore-ending__prop { position: absolute; top: 0; left: 0; width: max-content; }
+.restore-ending__prop .lab-lightning-block { width: 188px; margin: 0; }
+.restore-ending__prop .veil-frame { --frame-width: 102.4px; --frame-height: 89.6px; }
+.restore-ending__prop .aperture-shutter {
+    --aperture-cell: 20px;
+    --aperture-accent: #68dde8;
+    position: relative;
+    width: 240px;
+    height: 40px;
+}
+.restore-ending__prop .aperture-arm { inset-block: 0; width: 60px; }
+.restore-ending__prop .aperture-arm-before { left: 0; }
+.restore-ending__prop .aperture-arm-after { right: 0; }
+.restore-ending__prop .aperture-stone {
+    --aperture-cell: 20px;
+    position: relative;
+    width: 80px;
+    height: 120px;
+}
+
+.restore-ending__letterbox {
+    position: absolute;
+    inset: 0;
+    border-block: var(--letterbox) solid #000;
+    pointer-events: none;
+}
+
+.restore-ending__blackout { position: absolute; inset: 0; background: #000; pointer-events: none; }
+.restore-ending.is-final :is(.restore-ending__letterbox, .restore-ending__blackout) { display: none; }
+
+.restore-ending__caption {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    color: #e5e5e5;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-synthesis: none;
+    white-space: nowrap;
+}
+
+.restore-ending__title { font-size: clamp(27px, 8.8vw, 104px); line-height: .94; letter-spacing: -.055em; }
+.restore-ending__author { font-size: clamp(20px, 4.4vw, 44px); }
+
+.restore-ending__final { position: relative; font-family: "Courier New", monospace; }
+.restore-ending__final h1 { margin: 0 0 30px; font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 400; }
+.restore-ending__final button {
+    padding: 9px 22px;
+    border: 1px solid #73737d;
+    background: #08080b;
+    color: #e5e5e5;
+    font: inherit;
+    cursor: pointer;
+}
+.restore-ending__final button:is(:hover, :focus-visible) { border-color: #e5e5e5; background: #16161e; }

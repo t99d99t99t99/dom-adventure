@@ -1,0 +1,111 @@
+.lab-lightning-block {
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    width: min(100%, 188px);
+    min-height: 138px;
+    margin: 16px auto 0;
+    padding: 12px;
+    border: 1px solid #559b9f;
+    background:
+        linear-gradient(to right, #9bd7d546 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(to bottom, #9bd7d546 1px, transparent 1px) 0 0 / 20px 20px,
+        repeating-linear-gradient(160deg, #326c70 0 10px, #235055 10px 17px, #2b5e63 17px 24px);
+}
+.lab-lightning-block > * { pointer-events: none; }
+.lab-lightning-block code {
+    max-width: 100%;
+    padding: 1px 4px;
+    overflow-wrap: anywhere;
+    background: #163338;
+}
+.lab-lightning-bolt {
+    display: grid;
+    width: 70px;
+    height: 78px;
+    max-width: 100%;
+    color: #16282b;
+}
+.lab-lightning-bolt::before {
+    content: "";
+    background: currentColor;
+    clip-path: polygon(54% 0, 94% 0, 66% 37%, 93% 37%, 25% 100%, 42% 54%, 11% 54%);
+}
+.lab-lightning-block.is-lit {
+    border-color: #fedd73;
+    box-shadow: 0 0 22px #e8bd4b60;
+}
+.lab-lightning-block.is-lit .lab-lightning-bolt {
+    color: #fff1a8;
+    filter: drop-shadow(0 0 10px #ffc748);
+}
+
+.veil-frame {
+    z-index: 5;
+    width: var(--frame-width);
+    height: var(--frame-height);
+    display: grid;
+    place-items: center;
+    border: 6px solid #9a7551;
+    background:
+        radial-gradient(ellipse at center, #684b38ac, #2c1e17eb),
+        linear-gradient(160deg, #76583e, #221912);
+    box-shadow: 0 8px 18px #110904d9, inset 0 0 0 1px #dfb9876c;
+    transition: left .35s ease, top .35s ease;
+}
+.veil-frame code {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    translate: -50% 0;
+    background: rgb(27 20 13 / .65);
+    padding: 2px 4px;
+}
+
+.veil-frame-mark {
+    width: 43%;
+    aspect-ratio: 1;
+    color: #ddb789;
+    pointer-events: none;
+}
+.mark-circle { border: 2px solid currentColor; border-radius: 50%; }
+.mark-triangle {
+    background: currentColor;
+    clip-path: polygon(50% 7%, 98% 91%, 2% 91%, 50% 7%, 50% 18%, 11% 86%, 89% 86%, 50% 18%);
+}
+.mark-diamond {
+    width: 34%;
+    border: 2px solid currentColor;
+    rotate: 45deg;
+}
+.mark-cross {
+    background:
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+/* 격자는 각 장애물 자체의 배경 첫 층입니다. 장애물 위치와 같이 이동합니다. */
+.aperture-solid {
+    --grid-ink: rgb(158 225 231 / .25);
+    --material: none;
+    background-color: #102b34;
+    background-image:
+        linear-gradient(to right, var(--grid-ink) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px),
+        var(--material);
+    background-size: var(--aperture-cell) var(--aperture-cell), var(--aperture-cell) var(--aperture-cell), auto;
+}
+
+.aperture-shutter .aperture-arm {
+    --grid-ink: rgb(131 230 232 / .38);
+    --material: repeating-linear-gradient(135deg, #225863 0 6px, #163943 6px 12px);
+}
+
+.aperture-shutter .aperture-arm-before { box-shadow: inset -3px 0 var(--aperture-accent); }
+.aperture-shutter .aperture-arm-after { box-shadow: inset 3px 0 var(--aperture-accent); }
+.aperture-arm-before { background-position: right top; }
+
+.aperture-stone {
+    --grid-ink: rgb(220 222 234 / .32);
+    --material: repeating-linear-gradient(160deg, #56545b 0 10px, #45424a 10px 17px, #4c4950 17px 24px);
+}

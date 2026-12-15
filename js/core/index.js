@@ -3,6 +3,7 @@ import { watchCorePillars } from "./pillars.js?v=preview";
 import { installApertureEntry } from "./aperture.js";
 import { watchFirewallProgress } from "./firewall-progress.js?v=preview";
 import { installPalimpsestEntry } from "./palimpsest.js?v=veil";
+import { installFinalEntry } from "./final-entry.js";
 import { initializeFirewallStates, rememberPage, saveFirewallInspection } from "../db.js";
 
 const isPreview = window.parent !== window && new URLSearchParams(location.search).has("labyrinth-preview");
@@ -76,4 +77,5 @@ if (isPreview) {
     window.parent.postMessage("labyrinth-core-ready", window.location.origin);
 } else {
     installApertureEntry();
+    installFinalEntry(scene, layout);
 }

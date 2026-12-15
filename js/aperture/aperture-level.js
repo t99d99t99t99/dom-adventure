@@ -1,7 +1,8 @@
 import { loadApertureProgress, saveApertureProgress } from "/js/db.js";
+import { CELL } from "../shared/grid-snake.js";
 import { buildApertureDungeon, DUNGEON_HEIGHT } from "./aperture-dungeon.js";
 
-export const CELL = 20;
+export { CELL };
 export const MAP_COLUMNS = 50;
 export const MAP_WIDTH = MAP_COLUMNS * CELL;
 

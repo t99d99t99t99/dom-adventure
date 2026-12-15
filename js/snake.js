@@ -1,4 +1,6 @@
 import { hasProgress, rememberPage, saveProgress, unlockHelp } from "./db.js";
+import { paintArcadeBoard } from "./shared/arcade-board.js";
+import { CELL as CELL_SIZE } from "./shared/grid-snake.js";
 
 rememberPage("snake.html");
 
@@ -12,7 +14,6 @@ const errorMessage = document.querySelector("#error-message");
 
 const START_GLITCH_MS = 15_000;
 
-const CELL_SIZE = 20;
 const CELLS_PER_SIDE = canvas.width / CELL_SIZE;
 const STEP_MS = 125;
 const GLITCH_VALUES = [undefined, NaN, null];
@@ -74,34 +75,7 @@ function placeFood() {
 }
 
 function draw() {
-    context.fillStyle = "#101010";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-
-    // 색을 더하지 않고도 칸을 구분할 수 있도록 희미한 격자를 그립니다.
-    context.strokeStyle = "#1b1b1b";
-    context.lineWidth = 1;
-    for (let cell = 0; cell <= CELLS_PER_SIDE; cell += 1) {
-        const position = cell * CELL_SIZE + 0.5;
-        context.beginPath();
-        context.moveTo(position, 0);
-        context.lineTo(position, canvas.height);
-        context.moveTo(0, position);
-        context.lineTo(canvas.width, position);
-        context.stroke();
-    }
-
-    context.fillStyle = "#aaa";
-    context.fillRect(food.x * CELL_SIZE + 5, food.y * CELL_SIZE + 5, 10, 10);
-
-    snake.forEach((segment, index) => {
-        context.fillStyle = index === 0 ? "#fff" : "#c8c8c8";
-        context.fillRect(
-            segment.x * CELL_SIZE + 1,
-            segment.y * CELL_SIZE + 1,
-            CELL_SIZE - 2,
-            CELL_SIZE - 2
-        );
-    });
+    paintArcadeBoard(context, snake, food);
 }
 
 function endGame() {

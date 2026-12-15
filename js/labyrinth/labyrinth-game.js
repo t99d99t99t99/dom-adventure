@@ -5,7 +5,7 @@ import { enterFirewallStage, inspectClue, installLightSource } from "../shared/f
 import { setFirewallGameHint } from "../shared/help-hints.js";
 import { archiveMark, eastHub, galleryArchive, switchRoom } from "./labyrinth-gallery.js";
 import { addLightningBlock, pulseLightningBlock, relayRoomPath, showReceiverIgnition, visitLightningRoom } from "./labyrinth-lightning.js";
-import { roomPreviewReady, travelFromRoom } from "./labyrinth-travel.js";
+import { drawRoomTrail, roomPreviewReady, travelFromRoom } from "../shared/room-travel.js";
 
 const rooms = {
     "": ["미궁 입구"],
@@ -32,6 +32,7 @@ const path = location.pathname.slice(1).replace(/index\.html$/, "");
 const room = path.slice(labyrinthGamePath.length);
 const children = Object.keys(rooms).filter(route => route && parentRoom(route) === room);
 const returnDirection = room ? reverseDirection[rooms[room]?.[1]] : "south";
+const trailDirections = [returnDirection, ...children.map(route => rooms[route][1])];
 const page = document.querySelector(".labyrinth-room");
 const params = new URLSearchParams(location.search);
 const isPreview = window.parent !== window && params.has("labyrinth-preview");
@@ -46,7 +47,7 @@ if (path.startsWith(labyrinthGamePath) && /^east\/(?:upper|lower)\//.test(room))
 } else if (isPreview) {
     document.body.classList.add("labyrinth-room-preview");
     startRoom();
-    drawRoomTrail();
+    drawRoomTrail(trailDirections);
     window.parent.postMessage(roomPreviewReady, location.origin);
 } else {
     const previousPath = sessionStorage.getItem(returnKey) ?? getLastPage();
@@ -73,7 +74,7 @@ if (path.startsWith(labyrinthGamePath) && /^east\/(?:upper|lower)\//.test(room))
             }
         }
         startRoom();
-        const trail = drawRoomTrail();
+        const trail = drawRoomTrail(trailDirections);
         const fromCore = room === "" && previousPath === "abyss/Y29yZQ/";
         const direction = fromCore ? "north" : travelDirection(previousRoom, room);
         if (direction) {
@@ -82,20 +83,6 @@ if (path.startsWith(labyrinthGamePath) && /^east\/(?:upper|lower)\//.test(room))
             onArrival();
         }
     }
-}
-
-function drawRoomTrail() {
-    const trail = document.createElement("div");
-    trail.className = "labyrinth-room-trail";
-    trail.setAttribute("aria-hidden", "true");
-    for (const direction of new Set([returnDirection, ...children.map(route => rooms[route][1])])) {
-        const branch = document.createElement("span");
-        branch.className = "labyrinth-trail-branch";
-        branch.dataset.direction = direction;
-        trail.append(branch);
-    }
-    document.body.prepend(trail);
-    return trail;
 }
 
 function parentRoom(route) {

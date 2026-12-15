@@ -1,10 +1,8 @@
-import { resetProgress } from "../db.js";
 import { installHelpDialog } from "./help-dialog.js";
 import { installDomGuard } from "./dom-guard.js";
+import { confirmProgressReset } from "./progress-reset.js";
 
 installDomGuard();
-
-const gameHome = new URL("../../index.html", import.meta.url);
 
 const controls = document.createElement("aside");
 controls.className = "page-controls";
@@ -51,8 +49,4 @@ for (const dialog of [settingsDialog, helpDialog]) {
         if (event.target === dialog) dialog.close();
     });
 }
-controls.querySelector(".page-controls__reset").addEventListener("click", () => {
-    if (!window.confirm("저장된 진행 데이터를 모두 초기화할까요?")) return;
-    resetProgress();
-    window.location.assign(gameHome.href);
-});
+controls.querySelector(".page-controls__reset").addEventListener("click", confirmProgressReset);

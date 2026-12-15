@@ -1,4 +1,4 @@
-import { getFirewallState, hasInspectedFirewall, hasProgress, unlockHelp } from "../db.js";
+import { areFirewallsSolved, getFirewallState, hasInspectedFirewall, hasProgress, unlockHelp } from "../db.js";
 import { corePillars } from "../core/pillars.js?v=preview";
 
 const abyssBarriers = [
@@ -57,6 +57,7 @@ function abyssHint() {
 }
 
 function coreHint(scene) {
+    if (areFirewallsSolved()) return "가운데 구체 아래에 열린 ‘복구실로 이동’을 눌러 보세요.";
     const firewalls = [...scene.querySelectorAll(":scope > [data-firewall]")];
     const lens = scene.querySelector(".core-lens");
     const illuminated = firewalls.find(wall => wall.dataset.illuminated === "true" &&

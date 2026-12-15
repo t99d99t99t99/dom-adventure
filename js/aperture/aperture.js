@@ -2,8 +2,9 @@ import "../abyss-background.js";
 import { markFirewallSolved } from "/js/core/firewall-progress.js";
 import { setApertureHint } from "../shared/help-hints.js";
 import { unlockHelp } from "../db.js";
+import { canQueueTurn, CELL, moveSnake, overlapsCell, snakeControls, STEP_MS } from "../shared/grid-snake.js";
 import { createApertureGoal, playApertureVortex } from "./aperture-goal.js";
-import { buildApertureLevel, CELL, MAP_WIDTH } from "./aperture-level.js";
+import { buildApertureLevel, MAP_WIDTH } from "./aperture-level.js";
 
 const canvas = document.querySelector("#aperture-snake");
 const game = canvas.parentElement;
@@ -16,7 +17,6 @@ const MAP_BOTTOM = level.mapHeight;
 const startRow = Math.max(0, Math.min(49, Math.floor(((innerHeight - CELL) / 2 - 16) / CELL)));
 const goalCenter = { x: MAP_WIDTH / 2, y: level.goalCenterY };
 const { element: goal, area: goalArea } = createApertureGoal(world, goalCenter.x, goalCenter.y);
-const STEP_MS = 125;
 const obstacleHints = [
     [".aperture-shutter, .aperture-width-stop", "viewport", "브라우저 창의 너비를 바꾸면 셔터의 틈이 움직여요. 앞에 보이는 통로와 틈이 이어지는 곳을 찾아보세요."],
     [".aperture-stone", "remove", "돌에 적힌 이름은 그 돌의 id예요. 길을 막고 있는 돌을 찾아 콘솔에서 치워 보세요."],
@@ -53,11 +53,6 @@ function resizeCanvas() {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     level.syncViewport(cameraX() + innerWidth);
     draw();
-}
-
-function overlapsCell(x, y, rect) {
-    return x < rect.right && x + CELL > rect.left
-        && y < rect.bottom && y + CELL > rect.top;
 }
 
 function getSolidRects() {
@@ -206,9 +201,7 @@ function step() {
     // 같은 방향을 유지한 채 매 이동 시점마다 앞이 비었는지 확인합니다.
     blocked = !canMove(direction, solids);
     if (blocked) return;
-    const head = { x: snake[0].x + direction.x * CELL, y: snake[0].y + direction.y * CELL };
-    snake.unshift(head);
-    snake.pop();
+    const head = moveSnake(snake, direction);
     draw();
     if (checkGoal(head)) return;
     const x = head.x - cameraX();
@@ -224,26 +217,22 @@ function frame(now) {
     if (!solved) requestAnimationFrame(frame);
 }
 
-const controls = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
 document.addEventListener("keydown", (event) => {
-    const turn = controls[event.code];
+    const turn = snakeControls[event.code];
     if (!turn) return;
     event.preventDefault();
     if (!started || solved) return;
     const solids = getSolidRects();
     if (snakeOverlapsObstacle(solids)) return;
 
-    const [x, y] = turn;
-    if (x + direction.x === 0 && y + direction.y === 0) return;
-    if (x === nextDirection.x && y === nextDirection.y) return;
+    if (!canQueueTurn(turn, direction, nextDirection)) return;
 
-    const candidate = { x, y };
-    const canTurn = canMove(candidate, solids);
+    const canTurn = canMove(turn, solids);
     if (blocked && !canTurn) return;
 
-    nextDirection = candidate;
+    nextDirection = turn;
     blocked = false;
-    if (canTurn && (x !== direction.x || y !== direction.y)) {
+    if (canTurn && (turn.x !== direction.x || turn.y !== direction.y)) {
         turnSound.currentTime = 0;
         turnSound.play()?.catch(() => {});
     }

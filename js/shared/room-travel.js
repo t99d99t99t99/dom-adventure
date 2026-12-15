@@ -1,6 +1,20 @@
-import { setDomGuardRules } from "../shared/dom-guard.js";
+import { setDomGuardRules } from "./dom-guard.js";
 
 export const roomPreviewReady = "labyrinth-room-ready";
+
+export function drawRoomTrail(directions) {
+    const trail = document.createElement("div");
+    trail.className = "labyrinth-room-trail";
+    trail.setAttribute("aria-hidden", "true");
+    for (const direction of new Set(directions)) {
+        const branch = document.createElement("span");
+        branch.className = "labyrinth-trail-branch";
+        branch.dataset.direction = direction;
+        trail.append(branch);
+    }
+    document.body.prepend(trail);
+    return trail;
+}
 
 export function travelFromRoom({ page, trail, previousPath, direction, reverse, fromCore, onArrival }) {
     if (!previousPath || matchMedia("(prefers-reduced-motion: reduce)").matches) {

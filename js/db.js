@@ -133,6 +133,14 @@ const progressRecords = {
         key: "82e7ede617b4177245bd213a44a667db33432a68",
         value: "bc21277faf0c1807807c92f7b87c32b6c2f803be",
     },
+    finalEntryRevealed: {
+        key: "0e92c63f8751b4d208a9e41c7f56db381250a9ce",
+        value: "d9a48e15bf7602c3a5879d0106f4cbd238e75a1f",
+    },
+    restoreCompleted: {
+        key: "be4f9c072d510ad13668ef324552ce701f8a960b",
+        value: "ae7e844802fa1d3b670fe9ec51b3d27aa749e063",
+    },
 };
 
 // 방화벽 번호는 HTML의 data-firewall과 같습니다. 기존 해결 기록의 키와 값은 그대로 읽습니다.
@@ -165,6 +173,8 @@ const firewallRecords = {
 
 export const labyrinthGamePath = "abyss/Y29yZQ/bGFieXJpbnRo/entry-3d9de2e32bd0/";
 export const veilGamePath = "abyss/Y29yZQ/cGFsaW1wc2VzdA/entry-ef04f40ca008/";
+export const finalStagePath = "cmVzdG9yZQ/";
+export const finalPreviewHash = "#8c5e29a1";
 const labyrinthRooms = {
     "north/": "a9bddc64083cfa906a5d062c31779c117f182e1c8de1",
     "north/archive/": "1c753a5010ab5889efe44e7b65a2aee40fc87fd10515",
@@ -193,6 +203,10 @@ const pageValues = {
     [labyrinthGamePath]: "cbd0c8c2fb48c660fcb6a93677bdd46af80a302ec42f",
     "abyss/Y29yZQ/cGFsaW1wc2VzdA/": "df36074c453ccd39d70f8187ce3b0b342f80a483efdd",
     [veilGamePath]: "666f9456c7d1451106ff590aecc150ad31131f7eea29",
+    [finalStagePath]: "a5f1462e8b0d379c43ef7210db85c6a9f471d230",
+    [finalStagePath + "north/"]: "9b7305dce41a268fb57319a03cfe628d0db15094",
+    [finalStagePath + "west/"]: "f81b27303d619eca7cd0234bf1968ad45fa23607",
+    [finalStagePath + "east/"]: "b5d12c8943e7fa6306b2d15eb03a6f49cd721485",
     "demo-ending.html": "3062b214ddc787c89c62ac6ae79a4482dbed4546",
     "404.html": "30a7736da96746f3bda325ccf8c4c00af81857ec",
     "423.html": "25a05877ac17e2dcc29497b8279b8a5811526a8e",
@@ -211,6 +225,7 @@ const helpBeforeReport = ["devtools", "console", "call"];
 const helpBeforeAbyss = [...helpBeforeReport, "dom", "lookup", "method"];
 const helpBeforeCore = [...helpBeforeAbyss, "create", "remove", "rename", "address"];
 const helpBeforeFirewall = [...helpBeforeCore, "coordinates"];
+const helpBeforeFinal = [...helpBeforeFirewall, "viewport", "inspect"];
 const helpByPage = new Map([
     ["report.html", helpBeforeReport],
     ["abyss/", helpBeforeAbyss],
@@ -221,6 +236,10 @@ const helpByPage = new Map([
     [labyrinthGamePath, helpBeforeFirewall],
     ...Object.keys(labyrinthRooms).map(room => [labyrinthGamePath + room, helpBeforeFirewall]),
     [veilGamePath, [...helpBeforeFirewall, "inspect"]],
+    [finalStagePath, helpBeforeFinal],
+    [finalStagePath + "north/", helpBeforeFinal],
+    [finalStagePath + "west/", helpBeforeFinal],
+    [finalStagePath + "east/", helpBeforeFinal],
     ["demo-ending.html", [...helpBeforeFirewall, "viewport", "inspect"]],
 ]);
 
@@ -250,6 +269,13 @@ const labyrinthDoorStates = {
 const labyrinthSwitchIds = ["circle", "hexagon", "triangle", "square"];
 
 const apertureProgressKey = "5ddc6de4d9bf1475ccd8c7d6e514767cbb59a71016ea96";
+const restoreSnakeKey = "49a1d68bf03c57e2a6419cd82577e0bf34380ad6";
+const restoreLegacyShift = 5;
+const restoreFrameKeys = {
+    west: "bf4c2798ea413d90576f03b1162a52b845795f51",
+    north: "2a91d09acb5808645ed7c7639e3173a4fab814ad",
+    east: "c6b254c307497f8de96ad37f362d52e73cb26fa1",
+};
 const helpUnlockedKey = "a83ea21f50c46de725ff4157bce0f549cf01c3b65b2da5";
 const helpViewedKey = "f4125c6d37ab4a31b3a839c0867752bf09e6bce830d987";
 const gameRoot = new URL("../", import.meta.url);
@@ -274,6 +300,10 @@ export function getFirewallState(number) {
     if (!Object.hasOwn(firewallRecords, number)) return "locked";
     const record = firewallRecords[number];
     return savedFirewallState(record) ?? "locked";
+}
+
+export function areFirewallsSolved() {
+    return Object.values(firewallRecords).every(record => savedFirewallState(record) === "solved");
 }
 
 export function saveFirewallState(number, state) {
@@ -425,6 +455,39 @@ export function saveApertureProgress(progress) {
     writeData(apertureProgressKey, progress);
 }
 
+export function loadRestoreSnake({ cell, width, height, top = 0 }) {
+    const saved = readData(restoreSnakeKey);
+    const isDirection = vector => Number.isInteger(vector?.x) && Number.isInteger(vector?.y)
+        && Math.abs(vector.x) + Math.abs(vector.y) === 1;
+    const isPosition = position => Number.isInteger(position?.x) && Number.isInteger(position?.y)
+        && position.x % cell === 0 && position.y % cell === 0
+        && position.x >= 0 && position.x < width && position.y >= top && position.y < top + height;
+    if (!isDirection(saved?.direction) || !isDirection(saved?.nextDirection)
+        || !Array.isArray(saved.segments) || saved.segments.length !== 3 || !saved.segments.every(isPosition)) return null;
+    // 파이널 통로를 오른쪽으로 다섯 칸 옮길 때 진행하던 칸도 함께 옮깁니다.
+    const segments = saved.layout === 1
+        ? saved.segments.map(({ x, y }) => ({ x: x + restoreLegacyShift * cell, y })) : saved.segments;
+    if (!segments.every(isPosition) || segments.slice(1).some((segment, index) => {
+        const previous = segments[index];
+        return Math.abs(previous.x - segment.x) + Math.abs(previous.y - segment.y) !== cell;
+    })) return null;
+    return saved.layout === 1 ? { ...saved, layout: 2, segments } : saved;
+}
+
+export function saveRestoreSnake(snake) {
+    writeData(restoreSnakeKey, snake);
+}
+
+export function loadRestoreFrame(room) {
+    const saved = readData(restoreFrameKeys[room]);
+    if (isVeilPosition(saved)) return [saved[0] + restoreLegacyShift, saved[1]];
+    return isVeilPosition(saved?.position) ? saved.position : null;
+}
+
+export function saveRestoreFrame(room, position) {
+    writeData(restoreFrameKeys[room], { position });
+}
+
 function readHelpList(key) {
     const entries = readData(key);
     return new Set(Array.isArray(entries) ? entries.filter(entry => typeof entry === "string") : []);
@@ -509,11 +572,12 @@ export function resetProgress() {
     for (const record of Object.values(progressRecords)) localStorage.removeItem(record.key);
     for (const frame of Object.values(veilFramePositions)) localStorage.removeItem(frame.key);
     for (const key of Object.values(veilFragmentKeys)) localStorage.removeItem(key);
+    for (const key of Object.values(restoreFrameKeys)) localStorage.removeItem(key);
     for (const record of Object.values(firewallRecords)) {
         localStorage.removeItem(record.key);
         localStorage.removeItem(record.inspectedKey);
     }
-    for (const key of [lastPageKey, removedPillarsKey, lensIdKey, apertureProgressKey, labyrinthSwitchboardKey, helpUnlockedKey, helpViewedKey]) {
+    for (const key of [lastPageKey, removedPillarsKey, lensIdKey, apertureProgressKey, restoreSnakeKey, labyrinthSwitchboardKey, helpUnlockedKey, helpViewedKey]) {
         localStorage.removeItem(key);
     }
 }

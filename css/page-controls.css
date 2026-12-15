@@ -133,6 +133,18 @@
     text-align: center;
 }
 
+.progress-reset-dialog {
+    width: min(380px, calc(100vw - 24px));
+    height: fit-content;
+    max-height: calc(100dvh - 24px);
+    font-family: system-ui, sans-serif;
+}
+
+.progress-reset-dialog .help-panel--hint { padding-block: 20px 24px; }
+.progress-reset-dialog .help-panel--hint p { margin: 0; }
+.progress-reset-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.progress-reset-actions .page-controls__reset { font: inherit; }
+
 .help-tabs {
     display: flex;
     gap: 8px;

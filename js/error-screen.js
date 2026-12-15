@@ -1,5 +1,6 @@
 import "./abyss-background.js";
 import { labyrinthGamePath, rememberPage } from "./db.js";
+import { glitchText } from "./shared/glitch-text.js";
 
 const errorWords = document.querySelector("#error-words");
 const backButton = document.querySelector("#back-button");
@@ -12,23 +13,10 @@ const originalLabel = backLabel.textContent;
 const text = document.createTextNode("");
 errorWords.append(text);
 const words = errorWords.dataset.errorWords.split(" ");
-const combiningMarks = ["\u0300", "\u0301", "\u0302", "\u0308", "\u0310", "\u0334", "\u0336", "\u0323", "\u0325"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let lines = [];
 let lastWordUpdateAt = 0;
 let lastLabelUpdateAt = 0;
-
-function glitchText(value, maxMarks) {
-    // 결합 문자를 덧붙여 원래 글자를 유지하면서 위아래로 번지는 오류를 만듭니다.
-    return Array.from(value, character => {
-        if (character === " " || Math.random() > 0.45) return character;
-        const count = 1 + Math.floor(Math.random() * maxMarks);
-        const marks = Array.from({ length: count }, () =>
-            combiningMarks[Math.floor(Math.random() * combiningMarks.length)]
-        );
-        return character + marks.join("");
-    }).join("");
-}
 
 function randomWord() {
     const word = words[Math.floor(Math.random() * words.length)];

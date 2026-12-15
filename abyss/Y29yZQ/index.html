@@ -7,8 +7,9 @@
     <title>심연의 근원</title>
     <link rel="stylesheet" href="/css/abyss.css">
     <link rel="stylesheet" href="/css/core.css?v=veil">
+    <link rel="stylesheet" href="/css/final-entry.css">
     <script type="module" src="/js/abyss-background.js?v=resize-settle"></script>
-    <script type="module" src="/js/core/index.js?v=veil"></script>
+    <script type="module" src="/js/core/index.js?v=final-entry"></script>
     <link rel="stylesheet" href="/css/page-controls.css">
 </head>
 <body>
@@ -24,6 +25,7 @@
                     <img class="boundary-wave" src="/assets/core-boundary.svg" alt="">
                 </div>
                 <img class="wire-image" src="/assets/core-wires.svg" alt="">
+                <svg class="core-final-signal" aria-hidden="true"></svg>
                 <div class="core-north-trail"></div>
             </div>
             <!-- 렌즈의 빛이 닿으면 data-hint 속성과 문단의 기본 문구가 실제 힌트로 바뀝니다. -->
@@ -100,7 +102,15 @@
             <span class="lens-id-label">l_0_0</span>
         </section>
         <div id="veil" class="core-veil" role="img" aria-label="세 번째 방화벽을 가로막고 있는 투명한 장막입니다." hidden></div>
+        <a id="snake-restore" class="restore-link" hidden>복구실로 이동</a>
     </main>
+    <div class="core-final-transition" hidden>
+        <div class="core-final-preview">
+            <div class="restore-board" aria-hidden="true"></div>
+            <p role="status">스네이크의 마지막 위치를 찾았습니다.</p>
+        </div>
+        <div class="core-final-fade" aria-hidden="true"></div>
+    </div>
     <script type="module" src="/js/shared/page-controls.js"></script>
 </body>
 </html>
