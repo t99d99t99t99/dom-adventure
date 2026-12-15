@@ -1,0 +1,243 @@
+:root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    color: #e5e5e5;
+    background: #090d12;
+    --accent: #bbdef8;
+    --muted: #a9bdcd;
+    --rule: #456075;
+    --mono: "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    container-type: inline-size;
+    background-image:
+        linear-gradient(#111923 1px, transparent 1px),
+        linear-gradient(90deg, #111923 1px, transparent 1px);
+    background-size: 24px 24px;
+    word-break: keep-all;
+}
+
+h1, h2, p, figure { margin: 0; }
+
+.intro {
+    --gutter: clamp(20px, 6vw, 44px);
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 680px);
+    margin-inline: auto;
+    padding: 36px var(--gutter);
+    display: grid;
+    gap: 28px;
+}
+
+.hero {
+    padding-top: 12px;
+}
+
+.rupture {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: calc((100% - 100cqw) / 2);
+    left: calc(100% - min(50% - var(--gutter), 240px));
+    height: 156px;
+    --cut: polygon(0 0, 100% 0, 100% 100%, 82% 100%, 82% 74%, 62% 74%,
+        62% 53%, 41% 53%, 41% 32%, 20% 32%, 20% 15%, 0 15%);
+}
+
+.rupture::before,
+.rupture pre {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--cut);
+}
+
+.rupture::before {
+    content: "";
+    transform: translate(-5px, 5px);
+    background: #456075;
+}
+
+.rupture pre {
+    overflow: hidden;
+    margin: 0;
+    background: #100509;
+    color: #793245;
+    font: 16px/1.25 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.kicker::before {
+    content: "";
+    display: block;
+    width: min(120px, 40%);
+    margin-bottom: 12px;
+    border-top: 2px solid var(--rule);
+}
+
+h1 {
+    margin-top: 26px;
+    font: 700 clamp(2.2rem, 10vw, 4.6rem)/.94 var(--mono);
+    letter-spacing: -.055em;
+}
+
+.question {
+    margin: 22px 0 12px;
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.copy {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: #101b28;
+}
+
+.preview figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
+.play {
+    padding: 18px;
+    border-left: 3px solid var(--accent);
+    background: #101b28;
+}
+
+.play h2 {
+    margin-bottom: 8px;
+    font-size: 1.125rem;
+}
+
+.play h2 span {
+    color: var(--accent);
+    font-family: var(--mono);
+}
+
+.game-address { margin-top: 14px; }
+
+.game-address-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-address code {
+    min-width: 0;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#copy-game-url {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--accent);
+    background: #162637;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+#copy-game-url::before,
+#copy-game-url::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 12px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    background: inherit;
+}
+
+#copy-game-url::before { top: 8px; left: 10px; }
+#copy-game-url::after { top: 12px; left: 14px; }
+
+#copy-status:not(:empty) {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+footer {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+footer span {
+    margin-inline-start: 6px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+@media (min-width: 640px) {
+    .intro {
+        --gutter: clamp(20px, 4vw, 44px);
+        --column-gap: clamp(24px, 4vw, 52px);
+        width: min(100%, 1160px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-areas:
+            "hero preview"
+            "play preview"
+            "credits credits";
+        align-items: start;
+        column-gap: var(--column-gap);
+    }
+
+    .hero {
+        grid-area: hero;
+        container-type: inline-size;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.75rem, 13cqi, 4.2rem);
+    }
+
+    .rupture {
+        left: 53%;
+        height: 88px;
+    }
+
+    .preview {
+        grid-area: preview;
+        margin-top: 64px;
+    }
+
+    .play { grid-area: play; }
+    footer { grid-area: credits; }
+}
+
+@media (min-width: 640px) and (max-width: 900px) {
+    .intro {
+        grid-template-areas:
+            "hero preview"
+            "play play"
+            "credits credits";
+    }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d12">
+    <meta name="description" content="평범한 Snake에서 시작해 브라우저 개발자 도구로 페이지를 탐험하는 웹게임입니다.">
+    <title>DOM Adventure · 게임 소개</title>
+    <link rel="stylesheet" href="./css/mobile-intro.css">
+    <script type="module" src="./js/mobile-intro.js"></script>
+</head>
+<body>
+    <main class="intro">
+        <div class="rupture" aria-hidden="true">
+            <pre></pre>
+        </div>
+        <header class="hero">
+            <p class="kicker">2026-2 웹프로그래밍개론</p>
+            <h1>DOM Adventure</h1>
+            <p class="question">개발자 도구를<br>게임의 일부로 끌어온다면?</p>
+            <p class="copy">평범한 Snake를 플레이하던 중 화면에 알 수 없는 오류가 생깁니다. 개발자 도구를 열어 단서를 찾고, 페이지를 구성하는 HTML 요소를 직접 바꿔 다음 길을 열어 보세요.</p>
+        </header>
+
+        <figure class="preview">
+            <img src="./assets/report-preview.jpg" width="1200" height="693" alt="왼쪽에서 게임 화면이 산산이 깨지고, 오른쪽 Chrome 개발자 도구에는 콘솔이 열려 있습니다.">
+        </figure>
+
+        <section class="play" aria-labelledby="play-title">
+            <h2 id="play-title"><span aria-hidden="true">&gt;</span> PC에서 플레이하기</h2>
+            <p class="copy">이 게임은 키보드와 개발자 도구가 필요한 게임입니다. 데스크톱 Chrome에서 이 주소를 열고, 게임 속 지시와 단서를 따라가세요.</p>
+            <div class="game-address" hidden>
+                <div class="game-address-row">
+                    <button id="copy-game-url" type="button" aria-label="주소 복사" title="주소 복사" hidden></button>
+                    <code id="game-url"></code>
+                </div>
+                <p id="copy-status" role="status"></p>
+            </div>
+        </section>
+
+        <footer>김다현 <span>서울대학교 작곡과</span></footer>
+    </main>
+</body>
+</html>

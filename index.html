@@ -5,11 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090d12">
     <title>Snake · Arcade</title>
+    <script>
+        const isMobile = navigator.userAgentData?.mobile
+            || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+            // iPadOS는 데스크톱 사이트 모드에서 Mac으로 표시됩니다.
+            || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+        if (isMobile) location.replace("./mobile.html");
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <script type="module">
         import { resumeLastPage } from "./js/db.js";
 
-        if (!new URLSearchParams(location.search).has("title")) resumeLastPage();
+        if (!isMobile && !new URLSearchParams(location.search).has("title")) resumeLastPage();
     </script>
     <script type="module" src="js/shared/element.js"></script>
     <link rel="stylesheet" href="/css/page-controls.css">
