@@ -3,13 +3,19 @@ import { watchCorePillars } from "./pillars.js?v=preview";
 import { installApertureEntry } from "./aperture.js";
 import { watchFirewallProgress } from "./firewall-progress.js?v=preview";
 import { installPalimpsestEntry } from "./palimpsest.js?v=veil";
-import { initializeFirewallStates, rememberPage } from "../db.js";
+import { initializeFirewallStates, rememberPage, saveFirewallInspection } from "../db.js";
 
 const isPreview = window.parent !== window && new URLSearchParams(location.search).has("labyrinth-preview");
+const scene = document.querySelector(".core-scene");
+const firewalls = scene.querySelectorAll(":scope > [data-firewall]");
 
 if (!isPreview) {
     rememberPage("abyss/Y29yZQ/");
     initializeFirewallStates();
+    for (const firewall of firewalls) {
+        const number = firewall.dataset.firewall;
+        firewall.addEventListener("game-element-inspected", () => saveFirewallInspection(number));
+    }
     installPalimpsestEntry();
 }
 
@@ -18,7 +24,6 @@ const response = await fetch(new URL("../../assets/core-routes.json", import.met
 if (!response.ok) throw new Error("근원의 전선 경로를 불러오지 못했습니다.");
 const layout = await response.json();
 
-const scene = document.querySelector(".core-scene");
 const { cellSize, grid, core, boxes: firewallBounds } = layout;
 
 // 셀 좌표를 고정된 CSS 픽셀로 바꿉니다. 창 크기가 바뀌어도 배율은 그대로입니다.
@@ -42,7 +47,7 @@ if (isPreview) {
 }
 
 // 방화벽과 구체도 전선과 같은 셀 좌표를 사용합니다.
-for (const firewall of scene.querySelectorAll("[data-firewall]")) {
+for (const firewall of firewalls) {
     const [x, y, firewallWidth, firewallHeight] = firewallBounds[firewall.dataset.firewall];
     firewall.style.left = `${x * cellSize}px`;
     firewall.style.top = `${y * cellSize}px`;

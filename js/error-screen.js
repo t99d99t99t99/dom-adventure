@@ -1,9 +1,12 @@
 import "./abyss-background.js";
-import { rememberPage } from "./db.js";
+import { labyrinthGamePath, rememberPage } from "./db.js";
 
 const errorWords = document.querySelector("#error-words");
 const backButton = document.querySelector("#back-button");
-rememberPage(backButton.dataset.page);
+if (!location.pathname.startsWith(`/${labyrinthGamePath}`) &&
+    !new URLSearchParams(location.search).has("firewall")) {
+    rememberPage(backButton.dataset.page);
+}
 const backLabel = document.querySelector("#back-label");
 const originalLabel = backLabel.textContent;
 const text = document.createTextNode("");

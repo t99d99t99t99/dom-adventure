@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b140d">
+    <title>Veil · 장막</title>
+    <link rel="stylesheet" href="/css/abyss.css">
+    <link rel="stylesheet" href="/css/firewall-stages.css">
+    <link rel="stylesheet" href="/js/shared/aperture-goal.css">
+    <link rel="stylesheet" href="/css/veil-game.css">
+    <link rel="stylesheet" href="/css/page-controls.css">
+    <script type="module" src="/js/veil/veil-game.js"></script>
+</head>
+<body class="veil-game">
+    <div class="stage-backdrop" aria-hidden="true">
+        <div class="stage-fog"><pre class="abyss-background" data-abyss-background></pre></div>
+    </div>
+    <main class="veil-stage" aria-label="장막" hidden>
+        <div class="veil-scene">
+            <div id="repair-record" class="repair-record veil-object" style="--x:-3.8; --y:-2.35">
+                <div class="record-pattern" role="img" aria-label="위쪽 마름모, 원. 아래쪽 십자, 삼각형." hidden>
+                    <span class="veil-frame-mark mark-diamond" aria-hidden="true"></span>
+                    <span class="veil-frame-mark mark-circle" aria-hidden="true"></span>
+                    <span class="veil-frame-mark mark-cross" aria-hidden="true"></span>
+                    <span class="veil-frame-mark mark-triangle" aria-hidden="true"></span>
+                </div>
+                <div class="record-sheet">
+                    <span class="record-etching" aria-hidden="true"></span><code>repair-record</code>
+                </div>
+            </div>
+            <div id="record-cover" class="veil-cover veil-object" style="--x:-3.31; --y:-2.35"
+                 role="img" aria-label="기록판을 가린 장막"></div>
+
+            <div class="veil-wire wire-lamp" aria-hidden="true"></div>
+            <div class="veil-wire wire-left" aria-hidden="true"></div>
+            <div class="veil-wire wire-right" aria-hidden="true"></div>
+            <div class="veil-wire wire-out" aria-hidden="true"></div>
+
+            <div id="veil-lamp" class="veil-lamp veil-object"
+                 role="img" aria-label="꺼진 표시등"><code>veil-lamp</code></div>
+            <div id="left-fragment_-24_15" class="veil-fragment shard-left veil-object"
+                 role="img" aria-label="왼쪽 복구 파편" hidden></div>
+            <div id="right-fragment_29_4" class="veil-fragment shard-right veil-object"
+                 role="img" aria-label="오른쪽 복구 파편" hidden></div>
+            <div id="final-fragment_0_20" class="veil-fragment shard-final veil-object"
+                 role="img" aria-label="마지막 복구 파편" hidden></div>
+
+            <div id="left-cover" class="veil-cover veil-object"
+                 role="img" aria-label="왼쪽 파편 덮개"></div>
+            <div id="right-cover" class="veil-cover veil-object"
+                 role="img" aria-label="오른쪽 파편 덮개" hidden></div>
+            <div class="veil-contact contact-left veil-object" style="--pin:-1" aria-hidden="true"></div>
+            <div class="veil-contact contact-right veil-object" style="--pin:1" aria-hidden="true"></div>
+            <div id="core-cover" class="veil-cover veil-object"
+                 role="img" aria-label="접점을 가린 장막"></div>
+            <div id="final-cover" class="veil-cover veil-object"
+                 role="img" aria-label="마지막 파편 덮개" hidden></div>
+
+            <div id="socket" class="veil-lamp-clue veil-object" hidden><code>socket</code></div>
+            <div id="circle-frame_-24_15" class="veil-frame left-frame veil-object"
+                 role="img" aria-label="원 고정틀"><span class="veil-frame-mark mark-circle" aria-hidden="true"></span><code>circle-frame_-24_15</code></div>
+            <div id="cross-frame_30_20" class="veil-frame core-frame veil-object"
+                 role="img" aria-label="십자 고정틀"><span class="veil-frame-mark mark-cross" aria-hidden="true"></span><code>cross-frame_30_20</code></div>
+            <div id="triangle-frame_29_-19" class="veil-frame lamp-frame veil-object"
+                 role="img" aria-label="삼각형 고정틀"><span class="veil-frame-mark mark-triangle" aria-hidden="true"></span><code>triangle-frame_29_-19</code></div>
+            <div id="diamond-frame_0_20" class="veil-frame final-frame veil-object"
+                 role="img" aria-label="마름모 고정틀"><span class="veil-frame-mark mark-diamond" aria-hidden="true"></span><code>diamond-frame_0_20</code></div>
+            <button type="button" class="veil-goal veil-object" aria-label="장막 목표물" hidden></button>
+        </div>
+    </main>
+    <script type="module" src="/js/shared/page-controls.js"></script>
+</body>
+</html>

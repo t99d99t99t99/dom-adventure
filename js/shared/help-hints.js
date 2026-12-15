@@ -1,4 +1,4 @@
-import { getFirewallState, hasProgress, unlockHelp } from "../db.js";
+import { getFirewallState, hasInspectedFirewall, hasProgress, unlockHelp } from "../db.js";
 import { corePillars } from "../core/pillars.js?v=preview";
 
 const abyssBarriers = [
@@ -11,13 +11,36 @@ const firewallHints = {
     1: "이제 드러난 요소를 콘솔에서 조사해 보세요. 그런 다음 개발자 도구를 브라우저 오른쪽에 붙이고 왼쪽 경계를 드래그해 보세요. 조사해서 나온 안내에 따라 방화벽에 적힌 너비에 맞추고 잠시 기다리면 돼요.",
     2: "두 번째 방화벽을 조사해 보면 미로 입구의 경로가 적혀 있어요. 주소창에서 사이트 주소 뒤의 경로를 그 경로로 바꿔 보세요."
 };
+
+const apertureEntryHint = [
+    "만약 개발자 도구가 화면의 오른쪽에 있지 않다면, 개발자 도구 오른쪽 위의 세로 점 세 개(⋮)를 누르고, ‘도킹 위치’에서 오른쪽을 선택하세요.",
+    "게임 화면과 개발자 도구 사이의 세로 경계에 마우스를 올리세요.",
+    "좌우 화살표가 나타나면 마우스 왼쪽 버튼을 누른 채 경계를 좌우로 움직이세요.",
+    "경계를 움직일 때 게임 화면 위쪽에 잠깐 뜨는 `너비 × 높이`에서 첫 번째 숫자가 현재 너비예요.",
+    "크기 표시를 놓쳤다면 콘솔에 `window.innerWidth`를 입력하고 Enter를 눌러 현재 너비를 확인할 수 있어요.",
+    "경계만으로 너비를 충분히 조절하기 어렵다면 개발자 도구를 아래쪽으로 도킹하거나 닫고, Chrome 창의 왼쪽이나 오른쪽 테두리를 끌어 보세요.",
+    "테두리를 끌 수 없다면 Windows에서는 창 오른쪽 위의 ‘이전 크기로 복원’ 버튼을, Mac의 전체 화면에서는 왼쪽 위의 초록색 버튼을 누르세요."
+].join("\n");
+const veilEntryHint = [
+    "도움말을 닫고 Chrome 개발자 도구 왼쪽 위의 네모와 화살표 모양 버튼을 눌러 검사 모드를 켜세요.",
+    "게임 화면 오른쪽 아래에 마우스를 움직여 보세요.",
+    "투명한 장막이 색으로 강조되면 마우스를 그 자리에 두고, 화면에 뜨는 말풍선의 첫 줄을 보세요.",
+    "첫 줄에서 `#` 바로 뒤에 나오는 이름이 id예요.",
+    "예를 들어 `div#example.box`라고 표시되면 `#` 뒤에서 점 앞까지인 `example`이 id예요.",
+    "찾은 id로 콘솔에서 장막을 치워 보세요."
+].join("\n");
 const noHint = "이 화면에서 볼 수 있는 힌트가 없어요.";
 
 let showedAbyssIntroduction = false;
 let apertureHint;
+let firewallGameHint;
 
 export function setApertureHint(getHint) {
     apertureHint = getHint;
+}
+
+export function setFirewallGameHint(getHint) {
+    firewallGameHint = getHint;
 }
 
 function abyssHint() {
@@ -60,10 +83,20 @@ function coreHint(scene) {
         const hint = '이제 푸른 렌즈를 방화벽 쪽으로 옮겨 보세요. 렌즈 id의 두 숫자를 바꾸면 가로와 세로로 움직일 수 있어요. 예를 들어 렌즈를 (10, 5)로 옮기고 싶다면 콘솔에 `element("${현재 렌즈 id}").id = "l_10_5"`라고 입력하면 돼요.';
         return hint.replace('"${현재 렌즈 id}"', () => JSON.stringify(id));
     }
-    if (number === "3") {
-        return `콘솔에서 \`element(${JSON.stringify(target.id)})\`를 입력해 세 번째 방화벽을 조사해 보세요.`;
+    if (!hasInspectedFirewall(number)) {
+        if (number === "3") {
+            return `콘솔에서 \`element(${JSON.stringify(target.id)})\`를 입력해 세 번째 방화벽을 조사해 보세요.`;
+        }
+        return firewallHints[number];
     }
-    return firewallHints[number];
+    if (number === "1") return apertureEntryHint;
+    if (number === "2") {
+        return `Chrome 맨 위의 주소창을 선택하세요.
+아마도 \`https://t99d99t99t99.github.io/dom-adventure/abyss/Y29yZQ/\`라고 쓰여 있을 거예요.
+그 뒤에 방화벽을 조사해서 확인한 경로를 이어 붙이세요.
+주소를 다 입력했으면 Enter를 눌러 북쪽으로 이동하세요.`;
+    }
+    return veilEntryHint;
 }
 
 export function getHelpHint() {
@@ -90,6 +123,7 @@ export function getHelpHint() {
     if (labyrinthStop === "entrance") return "화면에 적힌 폴더 이름을 주소 끝의 슬래시 뒤에 덧붙이고 Enter를 눌러 보세요.";
     if (labyrinthStop === "exit") return "“심연의 근원으로 돌아가기”를 눌러 보세요. 근원에 돌아가면 두 번째 방화벽이 열려 있어요.";
     if (document.querySelector("#aperture-world")) return apertureHint?.() ?? noHint;
+    if (firewallGameHint) return firewallGameHint();
     if (document.querySelector(".play-link")) return "우선 Snake 게임을 시작해 볼까요?";
     return noHint;
 }

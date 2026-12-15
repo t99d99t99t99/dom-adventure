@@ -1,0 +1,16 @@
+.aperture-lock-lights {
+    --grid-ink: rgb(243 179 93 / .45);
+    --material: linear-gradient(#68322d, #3d191a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.aperture-lock-lights i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #eabb78;
+    rotate: 45deg;
+}
+.aperture-lock-lights i.is-lit { background: #ffcf7d; box-shadow: 0 0 10px #ffba52; }

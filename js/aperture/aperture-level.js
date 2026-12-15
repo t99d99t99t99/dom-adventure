@@ -239,7 +239,7 @@ export function buildApertureLevel(world) {
     }
 
     function addLock(keyNumbers, x, y, width) {
-        const door = makeBox(world, "aperture-lock aperture-solid", [x, y, width, STRIP_HEIGHT]);
+        const door = makeBox(world, "aperture-lock aperture-solid aperture-lock-lights", [x, y, width, STRIP_HEIGHT]);
         for (let index = 0; index < keyNumbers.length; index += 1) {
             door.append(document.createElement("i"));
         }

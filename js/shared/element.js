@@ -1,6 +1,7 @@
 // 긴 DOM 조회 명령 대신 게임의 여러 페이지에서 사용할 수 있는 짧은 명령입니다.
 export function element(id) {
     const found = document.getElementById(id);
+    // 각 스테이지는 실제로 찾은 요소에 조사 단서나 진행 기록을 연결할 수 있습니다.
     found?.dispatchEvent(new Event("game-element-inspected"));
     return found;
 }

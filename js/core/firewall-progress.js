@@ -1,9 +1,9 @@
-import { getFirewallState, rememberPage, saveFirewallState } from "../db.js";
+import { getFirewallState, labyrinthGamePath, rememberPage, saveFirewallState, veilGamePath } from "../db.js";
 
 const gamePaths = {
     1: "abyss/Y29yZQ/YXBlcnR1cmU/entry-7c91e4b2a6d8/",
-    2: "abyss/Y29yZQ/bGFieXJpbnRo/entry-3d9de2e32bd0/",
-    3: "abyss/Y29yZQ/cGFsaW1wc2VzdA/entry-ef04f40ca008/",
+    2: labyrinthGamePath,
+    3: veilGamePath,
 };
 const firewallLabels = { 1: "첫 번째 방화벽", 2: "두 번째 방화벽", 3: "세 번째 방화벽" };
 
