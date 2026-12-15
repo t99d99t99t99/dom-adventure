@@ -3,8 +3,12 @@ import { randomErrorCharacter, randomErrorText } from "./shared/random-text.js";
 let barrierPulseFrame = 0;
 let barrierIsBreaking = false;
 
-export function revealAbyssLink() {
+export async function revealAbyssLink() {
+    const title = document.querySelector("#game-title");
+    title.classList.add("is-revealed");
+    await new Promise(resolve => title.addEventListener("animationend", resolve, { once: true }));
     const link = document.querySelector("#abyss-link");
+    link.hidden = false;
     link.removeAttribute("aria-hidden");
     link.removeAttribute("tabindex");
 }
