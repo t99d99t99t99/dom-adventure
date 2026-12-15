@@ -1,0 +1,10 @@
+.grid-snake-help {
+    width: max-content;
+    max-width: calc(100% - 16px);
+    margin: 0;
+    color: #fff;
+    font: bold clamp(12px, 8dvh, 20px)/1.5 "Courier New", monospace;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 10px #fff;
+}

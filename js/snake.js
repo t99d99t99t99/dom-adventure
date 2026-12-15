@@ -1,3 +1,9 @@
+import { hasProgress, rememberPage, saveProgress, unlockHelp } from "./db.js";
+import { paintArcadeBoard } from "./shared/arcade-board.js";
+import { CELL as CELL_SIZE } from "./shared/grid-snake.js";
+
+rememberPage("snake.html");
+
 const canvas = document.querySelector("#game-board");
 const context = canvas.getContext("2d");
 const scoreLabel = document.querySelector("#score");
@@ -8,7 +14,6 @@ const errorMessage = document.querySelector("#error-message");
 
 const START_GLITCH_MS = 15_000;
 
-const CELL_SIZE = 20;
 const CELLS_PER_SIDE = canvas.width / CELL_SIZE;
 const STEP_MS = 125;
 const GLITCH_VALUES = [undefined, NaN, null];
@@ -70,34 +75,7 @@ function placeFood() {
 }
 
 function draw() {
-    context.fillStyle = "#101010";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-
-    // 색을 더하지 않고도 칸을 구분할 수 있도록 희미한 격자를 그립니다.
-    context.strokeStyle = "#1b1b1b";
-    context.lineWidth = 1;
-    for (let cell = 0; cell <= CELLS_PER_SIDE; cell += 1) {
-        const position = cell * CELL_SIZE + 0.5;
-        context.beginPath();
-        context.moveTo(position, 0);
-        context.lineTo(position, canvas.height);
-        context.moveTo(0, position);
-        context.lineTo(canvas.width, position);
-        context.stroke();
-    }
-
-    context.fillStyle = "#aaa";
-    context.fillRect(food.x * CELL_SIZE + 5, food.y * CELL_SIZE + 5, 10, 10);
-
-    snake.forEach((segment, index) => {
-        context.fillStyle = index === 0 ? "#fff" : "#c8c8c8";
-        context.fillRect(
-            segment.x * CELL_SIZE + 1,
-            segment.y * CELL_SIZE + 1,
-            CELL_SIZE - 2,
-            CELL_SIZE - 2
-        );
-    });
+    paintArcadeBoard(context, snake, food);
 }
 
 function endGame() {
@@ -133,16 +111,20 @@ function step() {
     draw();
 }
 
-function startTimedError() {
+function startTimedError(restored = false) {
     if (glitchStarted) return;
+    if (!restored) saveProgress("snakeError");
     glitchStarted = true;
     gameRunning = false;
     help.textContent = "";
     boardFrame.classList.add("is-distorted");
 
-    window.setTimeout(() => {
+    function showError() {
         errorMessage.hidden = false;
-    }, 3000);
+        unlockHelp("devtools", "console");
+    }
+    if (restored) showError();
+    else window.setTimeout(showError, 3000);
 }
 
 function frame(now) {
@@ -198,15 +180,17 @@ function startWhiteNoise() {
 function reportCorruption() {
     window.location.href = new URL("./report.html", window.location.href).href;
 }
+window.reportCorruption = reportCorruption;
 
-function printGlitchToConsole() {
-    if (Math.random() < 0.3) {
+function printGlitchToConsole(showPrompt = false) {
+    if (showPrompt || Math.random() < 0.3) {
         console.error(
             "%cDOM이 오염되었습니다.\n계속하려면 콘솔에 %creportCorruption()%c을 입력하십시오.",
             "font-size: 18px; font-weight: bold; line-height: 1.6;",
             "padding: 2px 5px; background: #202c35; color: #8ff7ff; font-size: 20px; font-weight: bold;",
             "font-size: 18px; font-weight: bold;"
         );
+        unlockHelp("call");
         return;
     }
 
@@ -248,8 +232,12 @@ function animatePixelNoise(now) {
     window.requestAnimationFrame(animatePixelNoise);
 }
 
-function enterGlitchMode() {
-    if (document.body.classList.contains("glitch-screen")) return;
+function enterGlitchMode(restored = false) {
+    if (document.body.classList.contains("glitch-screen")) {
+        if (noiseAudio?.state === "suspended") noiseAudio.resume();
+        return;
+    }
+    if (!restored) saveProgress("snakeGlitch");
     gameRunning = false;
     document.body.classList.add("glitch-screen");
     noiseCanvas = document.createElement("canvas");
@@ -281,7 +269,18 @@ document.addEventListener("keydown", (event) => {
         return;
     }
 
-    if (event.code === "KeyR" && !gameRunning && !glitchStarted) {
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(platform);
+    const isWindowsPlatform = /Win/i.test(platform);
+    const isMacDevToolsShortcut = isMacPlatform && event.code === "KeyI" && event.altKey && event.metaKey;
+    const isWindowsDevToolsShortcut = isWindowsPlatform && event.code === "KeyI" && event.ctrlKey && event.shiftKey;
+    if (isMacDevToolsShortcut || isWindowsDevToolsShortcut) {
+        // 개발자 도구 단축키의 기본 동작을 유지하면서 게임을 진행합니다.
+        enterGlitchMode();
+        return;
+    }
+
+    if (event.code === "KeyR" && !gameRunning && !glitchStarted && !noiseCanvas) {
         resetGame();
         return;
     }
@@ -292,5 +291,8 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+printGlitchToConsole(true);
 resetGame();
+if (hasProgress("snakeError")) startTimedError(true);
+if (hasProgress("snakeGlitch")) enterGlitchMode(true);
 window.requestAnimationFrame(frame);

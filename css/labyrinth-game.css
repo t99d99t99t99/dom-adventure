@@ -1,0 +1,212 @@
+@import url("./shared/stage-props.css");
+@import url("./shared/room-travel.css");
+
+:root {
+    background: #150c1a;
+    --stage-background: #150c1a;
+    --stage-text: #ead5e8;
+    --stage-width: 680px;
+    --stage-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%2333223d' stroke-width='9'%3E%3Cpath id='stairs' d='M-16 58h16v-16h16v-16h16v-16h16v-16h16'/%3E%3Cuse href='%23stairs' y='-48'/%3E%3Cuse href='%23stairs' y='48'/%3E%3C/svg%3E");
+    --pattern-angle: 40deg;
+}
+
+.labyrinth-game {
+    --room-surface: #150c1a;
+    --room-border: #5c315b;
+    --room-shadow: 0 10px 54px #08040db3;
+    --room-sign-surface: #211429;
+    --room-label-color: #e1b5ff;
+    --signal-lit: #86fff0;
+    --signal-glow: #24ddd2;
+    --signal-halo: #24ddd266;
+    padding-block: 80px;
+}
+.labyrinth-game .stage-backdrop::before { inset: -100%; clip-path: none; }
+.labyrinth-address { color: #e1b5ff; }
+.room-puzzle:not(:empty) { margin-block: 22px; }
+
+.lab-record {
+    position: relative;
+    min-height: 94px;
+    display: grid;
+    place-items: center;
+    border: 1px dashed #5c315b;
+    text-align: center;
+}
+.lab-cover, .lab-record-panel {
+    position: absolute;
+    inset: 6px;
+    display: grid;
+    place-items: center;
+}
+.lab-cover {
+    background: repeating-linear-gradient(128deg, #8f2435 0 10px, #651221 10px 20px);
+    border: 1px solid #e05564;
+}
+.lab-cover code { color: #ffe1e4; pointer-events: none; }
+
+.lab-record-panel {
+    align-content: center;
+    gap: 4px;
+    border: 1px solid #805796;
+    background:
+        linear-gradient(to right, #291733 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(to bottom, #291733 1px, transparent 1px) 0 0 / 20px 20px,
+        conic-gradient(#bd85ee14 25%, transparent 25% 75%, #1c102921 75%) 0 0 / 60px 60px,
+        conic-gradient(#553565 25%, #624071 25% 50%, #573760 50% 75%, #593a6a 75%) 0 0 / 40px 40px;
+}
+.lab-record-panel :is(code, p) {
+    margin: 0;
+    padding: 2px 8px;
+    background: #211429;
+    pointer-events: none;
+}
+
+.lab-signal {
+    position: relative;
+    padding: 12px;
+    min-height: 112px;
+    border: 1px solid #5c315b;
+    background: radial-gradient(ellipse at top, #1b9b9170, #1b1022 76%);
+}
+.lab-signal[data-dark] { background: #0d080f; }
+.lab-lamp {
+    margin: 0 auto 12px;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #8265a1;
+    border-radius: 50%;
+}
+.lab-signal:not([data-dark]) .lab-lamp {
+    border-color: var(--signal-glow);
+    background: var(--signal-lit);
+    box-shadow: 0 0 20px 4px var(--signal-glow);
+}
+.lab-lamp-id { display: block; margin: -4px 0 10px; text-align: center; }
+.lab-archive-mark {
+    display: grid;
+    place-items: center;
+    color: var(--signal-lit);
+}
+.lab-archive-mark.is-lit {
+    font-size: 1.8rem;
+    text-shadow: 0 0 16px var(--signal-glow);
+}
+
+.lab-gallery-record {
+    margin: 0;
+    pointer-events: auto;
+}
+.lab-gallery-record.is-dark { background: #1b1022; }
+.lab-gallery-record > * { pointer-events: none; }
+.lab-gallery-marks {
+    display: flex;
+    gap: clamp(12px, 5vw, 44px);
+    font-size: 1.6rem;
+}
+.lab-gallery-marks span {
+    display: grid;
+    place-items: center;
+    min-width: 2ch;
+    padding-inline: 4px;
+    color: var(--signal-lit);
+    border: 1px solid #805796;
+    background: #211429;
+}
+
+.lab-exit {
+    display: grid;
+    place-items: center;
+    min-height: 132px;
+    border: 1px solid #5c315b;
+    background: #150c1a;
+}
+.lab-exit-door {
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(to right, var(--grid-ink) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px) 0 0 / 20px 20px,
+        var(--material);
+}
+.lab-goal-button {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+.labyrinth-game.is-labyrinth-finishing { overflow: hidden; }
+.is-labyrinth-finishing :is(.labyrinth-room, .lab-exit) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transition: background-color .8s ease-in, border-color .8s ease-in, box-shadow .8s ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+    .is-labyrinth-finishing :is(.labyrinth-room, .lab-exit) { transition: none; }
+}
+.puzzle-message:not(:empty) { margin-top: 10px; }
+
+.lab-switches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.lab-switch {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: min(100%, 175px);
+    overflow-wrap: anywhere;
+    padding: 10px;
+    border: 1px solid #5c315b;
+    background: #241429;
+}
+.lab-switch span { font-size: 1.5rem; }
+.lab-switch.is-on { border-color: var(--signal-glow); box-shadow: 0 0 18px var(--signal-halo); }
+.lab-switch.is-on span { color: var(--signal-lit); }
+
+
+.lab-terminal { margin-inline: auto; }
+
+.labyrinth-game[data-lightning]::before,
+.labyrinth-game[data-lightning]::after {
+    content: "";
+    position: fixed;
+    z-index: 3;
+    inset-inline: 0;
+    height: min(17vh, 130px);
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(168deg, transparent 0 36px, #ffe9a96b 38px 40px, transparent 44px 77px),
+        radial-gradient(ellipse at 50% 0, #ffe38ca6, transparent 72%),
+        linear-gradient(#f8cf4799, transparent);
+    mask-image: linear-gradient(#000, transparent 90%);
+}
+.labyrinth-game[data-lightning]::before { top: 0; }
+.labyrinth-game[data-lightning]::after { bottom: 0; rotate: 180deg; }
+.labyrinth-game:is([data-lightning="active"], [data-lightning="igniting"])::before,
+.labyrinth-game:is([data-lightning="active"], [data-lightning="igniting"])::after { animation: lab-lightning-ripple 1.6s ease-in-out infinite; }
+.labyrinth-game:is([data-lightning="active"], [data-lightning="igniting"])::after { animation-delay: -.8s; }
+.labyrinth-game[data-lightning="fading"]::before,
+.labyrinth-game[data-lightning="fading"]::after { animation: lab-lightning-fade .48s ease-out both; }
+
+@keyframes lab-lightning-ripple {
+    0%, 100% { opacity: .77; background-position: 0 0; }
+    24% { opacity: .93; background-position: 24px -3px, 0 0, 0 0; }
+    35% { opacity: .72; background-position: -8px 1px, 0 0, 0 0; }
+    64% { opacity: .89; background-position: 18px -2px, 0 0, 0 0; }
+}
+@keyframes lab-lightning-fade {
+    from { opacity: .86; }
+    to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .labyrinth-game:is([data-lightning="active"], [data-lightning="igniting"])::before,
+    .labyrinth-game:is([data-lightning="active"], [data-lightning="igniting"])::after { animation: none; }
+}

@@ -1,0 +1,34 @@
+.aperture-goal {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--aperture-accent);
+    border-radius: 50%;
+    background: var(--goal-background, radial-gradient(circle, #45bec866, #113e4988 50%, #4fb6be24 70%, transparent 71%));
+    box-shadow: var(--goal-shadow, 0 0 24px #53cbd35c, inset 0 0 18px #53cbd34a);
+}
+.aperture-goal::before {
+    content: "";
+    width: 38%;
+    height: 38%;
+    border: 2px solid var(--goal-center, #caf9fb);
+    rotate: 45deg;
+}
+.aperture-goal.is-absorbing {
+    border-color: var(--goal-pulse-color, #91eced);
+    color: var(--goal-pulse-color, #91eced);
+    background: var(--goal-pulse-background, radial-gradient(circle, #4dcdd878, #0d56607d 50%, #37969c32 70%, transparent 71%));
+    box-shadow: var(--goal-pulse-shadow, 0 0 26px #59e2e786, inset 0 0 18px #59e2e771);
+}
+.aperture-goal.is-absorbing::before { border-color: currentColor; }
+
+.labyrinth-goal {
+    --aperture-accent: #cb9aff;
+    --goal-background: radial-gradient(circle, #ad6af48c, #43205caa 50%, #9f57db42 70%, transparent 71%);
+    --goal-shadow: 0 0 24px #ab65ea96, inset 0 0 18px #bd83f078;
+    --goal-center: #f1dbff;
+    --goal-pulse-color: #e7bcff;
+    --goal-pulse-background: radial-gradient(circle, #d799ffd9, #7338aaac 50%, #b96aef54 70%, transparent 71%);
+    --goal-pulse-shadow: 0 0 26px #d6a2ffbd, inset 0 0 18px #c989fa9c;
+}
+

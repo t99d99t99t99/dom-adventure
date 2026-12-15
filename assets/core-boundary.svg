@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1360" viewBox="-40 -40 1360 1360">
+  <defs>
+    <filter id="flow" x="-40" y="-40" width="1360" height="1360" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="1280" fill="none" stroke="#a65bf5" stroke-width="16" filter="url(#flow)"/>
+</svg>

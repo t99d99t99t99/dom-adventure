@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="128" viewBox="0 0 44 128">
+    <!-- 경계 너머까지 곡선을 그려 비스듬한 선의 양쪽이 타일 끝에 닿게 합니다. -->
+    <defs>
+        <path id="trail" d="M22 -64 C2 -42 2 -22 22 0 S42 42 22 64 S2 106 22 128 S42 170 22 192"/>
+    </defs>
+    <g fill="none">
+        <use href="#trail" stroke="#742c9e" stroke-width="9" opacity=".22"/>
+        <use href="#trail" stroke="#9e4dca" stroke-width="5" opacity=".45"/>
+        <use href="#trail" stroke="#c678ef" stroke-width="2"/>
+    </g>
+</svg>

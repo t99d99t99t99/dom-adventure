@@ -1,0 +1,131 @@
+.firewall-puzzle {
+    max-width: 38rem;
+    margin: 12vh auto 0;
+    padding: 24px;
+    border: 1px solid #5c315b;
+    background: #150c1a;
+    color: #ead5e8;
+    line-height: 1.6;
+}
+
+.firewall-puzzle h1 { margin-top: 0; }
+.firewall-puzzle a { color: #b9d8ff; }
+.firewall-puzzle code { color: #e1b5ff; }
+.firewall-puzzle form label { display: block; }
+.firewall-puzzle input,
+.firewall-puzzle button {
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border: 1px solid #795178;
+    background: #1e1326;
+    color: inherit;
+    font: inherit;
+}
+
+.labyrinth-page {
+    --labyrinth-camera-distance: 400svh;
+    --labyrinth-camera-duration: 4.5s;
+    --labyrinth-camera-pause: 450ms;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+}
+
+.labyrinth-page .firewall-puzzle {
+    position: relative;
+    width: min(38rem, calc(100% - 32px));
+    margin: 0;
+}
+
+.labyrinth-page main.firewall-puzzle::after,
+.labyrinth-page [data-labyrinth-stop="entrance"]::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    width: 44px;
+    height: calc(var(--labyrinth-camera-distance) + 100svh);
+    background: url("/assets/labyrinth-trail.svg") center top repeat-y;
+    pointer-events: none;
+}
+
+.labyrinth-page main.firewall-puzzle::after { top: 100%; }
+.labyrinth-page main.labyrinth-trail-entry::after {
+    background-position-y: var(--labyrinth-trail-offset, top);
+}
+.labyrinth-page [data-labyrinth-stop="entrance"]::before {
+    bottom: 100%;
+    background-position: center bottom;
+}
+
+.labyrinth-background {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+}
+
+.labyrinth-background .abyss-background {
+    position: absolute;
+    z-index: auto;
+}
+
+.labyrinth-previous {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.labyrinth-previous-core {
+    /* 카메라가 올라갈 때 드러나는 전선 지도의 윗부분도 미리 그립니다. */
+    top: calc(-1 * max(100svh, 800px));
+}
+
+.labyrinth-core-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 카메라가 북쪽으로 움직이면 글자와 새 방은 화면에서 아래로 움직입니다. */
+    .is-camera-ready .labyrinth-background [data-camera-background],
+    .is-camera-ready main.firewall-puzzle:not([hidden]),
+    .is-camera-ready .labyrinth-previous {
+        animation: labyrinth-north var(--labyrinth-camera-duration) cubic-bezier(.38, .09, .2, 1)
+            var(--labyrinth-camera-pause) both;
+    }
+
+    .is-camera-ready main.firewall-puzzle:not([hidden]) { animation-name: labyrinth-north-room; }
+    /* 북쪽 방 아래의 선 한 줄이 출발 전에도 이전 안내 상자 뒤를 지나갑니다. */
+    .is-camera-ready main[data-labyrinth-stop="exit"]:not([hidden]) { animation-name: labyrinth-north; }
+    .labyrinth-page:not(.is-camera-ready) main.firewall-puzzle { visibility: hidden; }
+    .labyrinth-previous { display: grid; visibility: hidden; }
+    .is-camera-ready .labyrinth-previous { visibility: visible; animation-name: labyrinth-north-previous; }
+
+    .labyrinth-background [data-camera-background] {
+        bottom: calc(-1 * var(--labyrinth-camera-distance));
+        translate: 0 calc(-1 * var(--labyrinth-camera-distance));
+    }
+
+    @keyframes labyrinth-north {
+        from { translate: 0 calc(-1 * var(--labyrinth-camera-distance)); }
+        to { translate: 0 0; }
+    }
+
+    @keyframes labyrinth-north-room {
+        from { translate: 0 calc(-1 * var(--labyrinth-camera-distance)); visibility: hidden; }
+        to { translate: 0 0; visibility: visible; }
+    }
+
+    @keyframes labyrinth-north-previous {
+        from { translate: 0 0; }
+        to { translate: 0 var(--labyrinth-camera-distance); }
+    }
+}

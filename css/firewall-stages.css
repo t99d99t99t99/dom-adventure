@@ -1,0 +1,51 @@
+body {
+    color: var(--stage-text);
+    background: var(--stage-background);
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 5vw, 64px) max(12px, 7vw) 88px;
+    line-height: 1.6;
+}
+
+.stage-backdrop {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stage-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0 7%;
+    background: var(--stage-pattern) center;
+    rotate: var(--pattern-angle);
+}
+
+.stage-backdrop { clip-path: inset(0); }
+
+.stage-fog {
+    position: absolute;
+    inset: 0;
+    background: #040503;
+    mask-image: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000);
+}
+
+.stage-fog .abyss-background { z-index: 0; color: #92243c; }
+
+main { width: min(100%, var(--stage-width)); }
+main [hidden], main[hidden] { display: none !important; }
+
+.stage-header { display: grid; gap: 6px; }
+.stage-header h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.2rem); line-height: 1.2; }
+.stage-header p, .stage-description, .puzzle-message { margin: 0; }
+.stage-return {
+    display: inline-block;
+    margin-top: 12px;
+    border: 1px solid currentColor;
+    padding: 6px 12px;
+    color: var(--stage-text);
+    text-underline-offset: .22em;
+}
+
+button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

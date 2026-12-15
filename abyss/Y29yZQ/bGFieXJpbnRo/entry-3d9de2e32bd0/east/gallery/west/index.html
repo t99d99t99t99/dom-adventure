@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#150c1a">
+    <title>Labyrinth · 미궁</title>
+    <link rel="stylesheet" href="/css/abyss.css">
+    <link rel="stylesheet" href="/css/firewall-stages.css">
+    <link rel="stylesheet" href="/css/labyrinth-game.css">
+    <link rel="stylesheet" href="/css/page-controls.css">
+    <script type="module" src="/js/labyrinth/labyrinth-game.js"></script>
+</head>
+<body class="labyrinth-game">
+    <div class="stage-backdrop" aria-hidden="true">
+        <div class="stage-fog"><pre class="abyss-background" data-abyss-background></pre></div>
+    </div>
+    <main class="labyrinth-room" hidden>
+        <header class="stage-header">
+            <h1></h1>
+            <code class="labyrinth-address">/</code>
+        </header>
+        <section class="room-puzzle" aria-label="이 방의 장치"></section>
+        <nav class="labyrinth-map" aria-label="주변 갈림길"></nav>
+    </main>
+    <script type="module" src="/js/shared/page-controls.js"></script>
+</body>
+</html>
